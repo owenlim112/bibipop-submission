@@ -147,6 +147,57 @@
 </style>
 <style id="bp-coral-guidelines">#bibipop-demo .subscription-previous-concept{margin:32px 0;border:1px solid #31574430;border-radius:24px;padding:22px;background:#f5effa}#bibipop-demo .subscription-previous-concept>summary{cursor:pointer;font:900 19px/1.5 'Nunito',sans-serif;color:#315744}#bibipop-demo .subscription-previous-concept>p{max-width:70ch;line-height:1.7}#bibipop-demo .subscription-previous-concept[hidden]{display:none}#bibipop-demo .bp-box-prototype-note{padding:18px 22px;border-radius:16px;background:#fff0da;max-width:80ch;line-height:1.65}#bibipop-demo .bp-box-assembly li{margin-bottom:16px;line-height:1.75}#bibipop-demo .bp-box-print-section .bp-reading-list li{margin-bottom:12px;line-height:1.7}</style>
 <style id="bp-subscription-deck-review">#bibipop-demo .subscription-rationale-title{margin:28px 0 16px;font-size:22px}#bibipop-demo .subscription-context .village-card-grid{margin-bottom:22px}#bibipop-demo .subscription-context li{margin:0 0 10px;line-height:1.65}#bibipop-demo .subscription-cost-overview{margin:26px 0 32px}#bibipop-demo .subscription-cost-overview .village-card-grid.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#bibipop-demo .subscription-cost-overview h4{margin-bottom:16px}#bibipop-demo .subscription-deck-note{max-width:76ch;line-height:1.65;font-size:14px;margin:18px 0}#bibipop-demo .subscription-info-panel>.mc-subhead{margin:28px 0 16px}@media(max-width:850px){#bibipop-demo .subscription-cost-overview .village-card-grid.three{grid-template-columns:1fr}}</style>
+<style id="bibipop-coral-kit-style">
+ #bibipop-demo .subscription-coral-design[hidden],#bibipop-demo .coral-kit-view [hidden]{display:none!important}
+ #bibipop-demo .coral-kit-view .coherent-closed-box{transform:translateY(9%) scale(.76);filter:url(#coral-closed-color)}
+ #bibipop-demo .coral-kit-view .coral-top-down{
+  position:absolute;top:11%;left:0;width:26%;height:43%;margin:0;z-index:5;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
+  text-align:center;font-size:clamp(11px,1.2vw,15px);font-weight:800
+ }
+ #bibipop-demo .coral-kit-view .coral-top-down .subscription-alternate-media{
+  width:auto;max-width:100%;height:calc(100% - 26px);aspect-ratio:560/572;background:transparent
+ }
+ #bibipop-demo .coral-kit-view .coral-top-down img{object-fit:contain}
+ #bibipop-demo .coral-kit-view .subscription-booklet{top:57%;height:35%}
+ #bibipop-demo .coral-kit-view .subscription-bottle{top:17%;height:37%}
+ #bibipop-demo .coral-kit-view .subscription-pouch{top:60%;right:0;width:18%;height:32%}
+ #bibipop-demo .coral-kit-view .subscription-inspect{scroll-margin-top:150px}
+ #bibipop-demo .coral-kit-view .subscription-inspect-media{overflow:hidden}
+ #bibipop-demo .coral-kit-view:has(>.subscription-inspect.is-visible){height:auto}
+ #bibipop-demo .coral-kit-view>.subscription-inspect.is-visible{position:relative;inset:auto;overflow:visible}
+ #bibipop-demo .coral-kit-view .coral-component-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+ #bibipop-demo .subscription-space-design .subscription-unboxing-title{font-size:clamp(19px,2.1vw,26px);margin-top:10px}
+ #bibipop-demo .subscription-coral-frame{display:block;width:100%;height:clamp(400px,63svh,690px);border:0}
+ @media(max-width:760px){
+  #bibipop-demo .coral-kit-view .subscription-inspect{scroll-margin-top:165px}
+  #bibipop-demo .subscription-coral-frame{height:clamp(355px,110vw,535px)}
+  #bibipop-demo .coral-kit-view .opening .subscription-package{left:0;width:55%}
+  #bibipop-demo .coral-kit-view .coral-top-down{top:12%;left:auto;right:0;width:43%;height:48%;gap:4px}
+  #bibipop-demo .coral-kit-view .coral-top-down .subscription-alternate-media{height:auto;width:100%}
+  #bibipop-demo .coral-kit-view .coral-top-down .bp-enlarge-label{display:none}
+  #bibipop-demo .subscription-coral-design .coral-kit-view .subscription-item{top:69%;height:28%;width:31%}
+  #bibipop-demo .subscription-coral-design .coral-kit-view .subscription-bottle{left:34%}
+  #bibipop-demo .subscription-coral-design .coral-kit-view .subscription-pouch{right:0}
+  #bibipop-demo .subscription-coral-design .coral-kit-view .subscription-item img{height:calc(100% - 31px)}
+  #bibipop-demo .subscription-coral-design .coral-kit-view .subscription-item>span{
+   inset:auto 0 0;transform:none;margin-inline:auto;max-width:100%;font-size:10px;padding:3px 5px
+  }
+  #bibipop-demo .subscription-coral-design .subscription-inspect-media.is-interactive{height:auto;min-height:0}
+ }
+</style>
+<style id="space-refill-layout">
+ #bibipop-demo .subscription-space-design .subscription-bottle{top:17%;height:37%}
+ #bibipop-demo .subscription-space-design .subscription-pouch{top:60%;right:0;width:18%;height:32%}
+ @media(max-width:760px){
+  #bibipop-demo .subscription-space-design .subscription-kit-view .subscription-item{top:69%;height:28%;width:31%}
+  #bibipop-demo .subscription-space-design .subscription-bottle{left:34%;right:auto}
+  #bibipop-demo .subscription-space-design .subscription-item img{height:calc(100% - 33px)}
+  #bibipop-demo .subscription-space-design .subscription-item>span{
+   inset:auto 0 0;transform:none;margin-inline:auto;max-width:100%;font-size:10px;padding:3px 5px;white-space:normal
+  }
+ }
+</style>
 </head><body><div id="bibipop-demo"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="bp-edge-clean" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 0 .2 .7 1"/></feComponentTransfer></filter></defs></svg>
 <header><strong class="bp-logo" data-preserve-case><img class="bp-header-wordmark" src="assets/917c8cc4742b2453d92f.png" alt="bibipop!" width="1008" height="312"><span class="bp-bibi-chooser"><button class="bp-bibi-trigger" type="button" aria-expanded="false" aria-controls="bp-bibi-choices" aria-label="Choose Bibi Cursor Colour"><img class="bp-header-mascot" src="assets/49097bf78871de090f57.png" alt="" aria-hidden="true" width="176" height="176" draggable="false"></button><span class="bp-bibi-callout" aria-hidden="true"><span>Click Me!</span><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 33C16 35 30 29 33 19C35 12 33 6 29 3" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/><path d="M22 10Q26 4 29 2Q33 4 36 8" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bp-bibi-choices" id="bp-bibi-choices" role="group" aria-label="Choose a Bibi Cursor Colour" hidden></span><span class="bp-bibi-picker-status" role="status" aria-live="polite"></span></span></strong><span class="crumb" aria-live="polite">by Ang Bin Heng, Giselle Tan, Isabelle Tay, Owen Lim, Reimi Ho, Zhang Xintong</span><small class="capstone-credit">Our Capstone Project, With Love <span aria-hidden="true">&hearts;</span></small></header>
 <div class="stage"><div class="world"><svg class="world-trail" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path class="world-chapter-trail" fill="none" stroke="#cda66f" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 10" opacity=".78"/></svg>
@@ -1707,7 +1758,7 @@ const subscriptionObject=root.querySelector('[data-key="subscription"]');
 villageObject.classList.add('depth-object');subscriptionObject.classList.add('depth-object');
 villageObject.querySelector('.art').innerHTML=modelHTML+'<span class="depth-tag">EXPLORE THE VILLAGE</span>';
 const overviewBoxArt="assets/subscription-overview-transparent.png";
-subscriptionObject.querySelector('.art').innerHTML=`<span class="closed-kit-photo"><img src="${overviewBoxArt}" width="1189" height="1323" alt="Coral bibipop! subscription box" decoding="async"></span><span class="depth-tag">BOX + SQUISHY BOTTLE</span>`;
+subscriptionObject.querySelector('.art').innerHTML=`<span class="closed-kit-photo"><img src="${overviewBoxArt}" alt="Open bibipop! subscription box with the Kitchen Explorer kit" decoding="async"></span><span class="depth-tag">BOX + SQUISHY BOTTLE</span>`;
 const motionReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const uiStorageKey='bibipop.ui.v2:'+location.pathname;
 const uiViews={brand:[0,1,2],strategy:[0,1,2,3],marketing:[0,1,2,3,4,5,6,7],subscription:[0,1,2,3,4,5],village:[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],journey:[0,1,2,3]};
@@ -2400,13 +2451,13 @@ function loadViewerScript(name) {
  return pending;
 }
 async function loadViewer(kind) {
- const name = kind === 0 ? 'box' : 'bottle';
- const mount = () => kind === 0 ? window.mountBibipopBox : window.mountBibipopBottle;
- if (typeof mount() === 'function') return mount();
+ const name = kind === 'pouch' ? 'box' : kind;
+ const mountName = {box:'mountBibipopBox',bottle:'mountBibipopBottle',pouch:'mountBibipopSpaceRefill'}[kind];
+ if (typeof window[mountName] === 'function') return window[mountName];
  await loadViewerScript('engine');
  await Promise.all([loadViewerScript('shared'),loadViewerScript(name)]);
- if (typeof mount() !== 'function') throw new Error('3D viewer unavailable');
- return mount();
+ if (typeof window[mountName] !== 'function') throw new Error('3D viewer unavailable');
+ return window[mountName];
 }
 function preferStillPreview() {
  const connection = navigator.connection;
@@ -2414,7 +2465,7 @@ function preferStillPreview() {
   (navigator.deviceMemory && navigator.deviceMemory <= 2);
 }
 
-let disposeSubscription=()=>{},startSubscriptionOpening=()=>{};
+let disposeSubscription=()=>{};
 function closedBoxMarkup(){return `<span class="closed-kit-photo"><img src="assets/preview-38b7c547db28322b1d25.png" decoding="async" alt="Closed bibipop! space-themed subscription box"></span>`;}
 const subscriptionActivities=[{"id":"charms","title":"Squishy Bottle Keychain","category":"Discover & Collect","low":1,"high":1.5,"description":"A tactile companion for the daily gummy routine, with keychain attachments for backpacks and collecting.","includes":["Squishy bottle concept","Keychain attachments","Collectible accessories"],"image":"assets/848588d8242bc3c7cc46.png","themeImage":"assets/monthly-theme-charms.webp","costNote":"The deck labels this allowance “Squishy bottle keychain”. Confirm the exact supplied components with the supplier; it is not a separate quote for blind-box charms."},{"id":"crossword","title":"Crossword Puzzles","category":"Puzzles","low":0.2,"high":0.4,"description":"Read the clues and fill in the missing words together.","includes":["Printed crossword activity","Folded activity journal"],"image":"assets/9b226df592432107cd07.png","themeImage":"assets/monthly-bibi-garden-crossword.webp","themeAlt":"Bibi’s Garden Crossword worksheet with four clues"},{"id":"differences","title":"Find the Differences","category":"Puzzles","low":0.2,"high":0.4,"description":"Compare two illustrations and spot the five differences.","includes":["Paired picture scenes","Activity sheet or journal"],"image":"assets/843acf0df1d890220203.png","themeImage":"assets/monthly-theme-differences.webp"},{"id":"sudoku","title":"Sudoku","category":"Puzzles","low":0.2,"high":0.4,"description":"Use the numbers 1–4 to solve a child-friendly four-by-four puzzle together.","includes":["Sudoku activity sheet","Puzzle journal"],"image":"assets/0e4ea7d890d5859bb8a2.png","themeImage":"assets/monthly-theme-sudoku.webp"},{"id":"snacks","title":"Brand Collaborations · Snack Samples","category":"Discover & Collect","low":0.3,"high":0.5,"description":"Introduce healthy snack samples through collaborations with complementary brands.","includes":["Partner snack sample","Brand collaboration"],"image":"assets/9907de4a84f5b59d25da.png","themeImage":"assets/monthly-theme-snacks.webp"},{"id":"puzzles","title":"Puzzle Sets","category":"Puzzles","low":1.5,"high":2,"description":"Add a hands-on puzzle to the monthly family activity rotation.","includes":["Puzzle set","Reference image or activity card"],"image":"assets/e30c77051ae9075bcca7.png","themeImage":"assets/monthly-bibi-garden-puzzle.webp","themeAlt":"Bibi’s Garden jigsaw, packaging and reference card"},{"id":"garden","title":"Grow a Mini Garden","category":"Make & Create","low":1.8,"high":3.5,"description":"Plant basil seeds, water them and record the plant as it grows.","includes":["Basil seed packet","Planting instruction card","Growth diary","Wooden plant marker"],"image":"assets/3eda825a35d66ec26ff5.png","themeImage":"assets/monthly-theme-garden.webp"},{"id":"kitchen","title":"Activity Book · Kitchen Explorer","category":"Discover & Collect","low":0.8,"high":1.5,"description":"Find everyday kitchen items and match each discovery to a sticker in the passport.","includes":["Kitchen Explorer booklet","Kitchen-item sticker sheet"],"image":"assets/17cfff14b0384f37d848.png","themeImage":"assets/monthly-theme-kitchen.webp"},{"id":"world","title":"My World Passport","category":"Discover & Collect","low":1,"high":2,"description":"Explore countries through a little passport and collect travel stickers.","includes":["World passport booklet","Country sticker sheet"],"image":"assets/1335f0b19ef1bc66b595.png","themeImage":"assets/monthly-theme-world.webp"},{"id":"stencil","title":"Drawing Activity · Stencils","category":"Make & Create","low":0.6,"high":1.2,"description":"Trace simple shapes and arrange them to make a picture.","includes":["Shape stencil","Tracing card","Pencil"],"image":"assets/c7dcdcf44a0fcbe70a24.png","themeImage":"assets/monthly-bibi-garden-stencil.webp","themeAlt":"Mint garden stencil and matching Trace with Bibi card"},{"id":"colour","title":"Colour & Connect","category":"Make & Create","low":0.7,"high":1.3,"description":"Colour Bibi and playful scenes, and explore colours together.","includes":["Illustrated colouring sheets","Activity sleeve","Crayons"],"image":"assets/032c15b45688d3f18679.png","themeImage":"assets/monthly-theme-colour.webp"},{"id":"paint","title":"Painting","category":"Make & Create","low":1.2,"high":2.2,"description":"Add water to the paint palette and bring Bibi illustrations to life.","includes":["Bibi illustration cards","Four-colour paint palette","Paintbrush"],"image":"assets/4eb813d03340c0a09629.png","themeImage":"assets/monthly-theme-paint.webp"}];
 
@@ -2547,32 +2598,270 @@ function renderSubscriptionInformation(view,onNavigate=()=>{},activityId=null){
  return panel;
 }
 
+/* CORAL KIT START */
+const coralKitImages={"open":"assets/subscription-overview-transparent.png","topDown":"assets/coral-kit-top-down.svg","closed":"assets/coral-kit-closed-photo.png","bottle":"assets/coral-kit-bottle.webp","booklet":"assets/coral-kit-booklet.webp","pouch":"assets/coral-kit-pouch.webp"};
+function renderCoralKit(pickSection) {
+  const items = [
+    { key:'box', title:'The Subscription Box', image:coralKitImages.open,
+      role:'Refills and a new activity each month.',
+      description:'Each delivery combines gummy refills with a changing activity for parents and children to try together.',
+      points:[
+        'Get refills without reordering each month.',
+        'Discover a new activity or theme in each box.',
+        'Have something to do together when the box arrives.',
+      ],
+      tip:'Open the box to see what’s inside. Drag to turn it, or select Empty Box to see the artwork.',
+      note:'Final box contents and costs are still to be confirmed.',
+      links:[['Explore All Activity Examples',1],['Box Dimensions & Template',5]] },
+    { key:'bottle', title:'The Squishy Bottle', image:coralKitImages.bottle,
+      role:'A familiar daily companion.',
+      description:'Children can personalise the squishy bottle and use it as a reminder in their daily bibipop! routine.',
+      points:[
+        'Make the bottle their own by swapping the clip-on charms.',
+        'The soft-touch coral bottle has Bibi artwork and a green cap.',
+        'Attach a charm customised at Bibipop Village or collect surprise blind-box designs.',
+      ],
+      tip:'Press and hold the bottle to squish it. Drag to turn it around.',
+      note:'Construction, secure access, food contact and age suitability still need to be checked.',
+      links:[['Explore Bottle & Charms',2]] },
+    { key:'booklet', title:'The Activity Booklet', image:coralKitImages.booklet,
+      role:'A little time to explore together.',
+      description:'Monthly activities give children and parents a puzzle, creative project or discovery to enjoy together.',
+      points:[
+        'Find the spoon and cup in Kitchen Explorer and match them to their stickers.',
+        'Discover different themes and activities in later boxes.',
+      ],
+      tip:'Open the booklet to see the activity, or switch to the sticker sheet.',
+      links:[['Explore All Activity Examples',1]] },
+    { key:'pouch', title:'The Gummy Refill', image:coralKitImages.pouch,
+      role:'A month’s gummy refill.',
+      description:'The proposed subscription includes one resealable pouch of 30 gummies each month.',
+      points:[
+        'The pouch uses the main bibipop! colours and Bibi artwork.',
+        'The back panel is intended for nutritional information.',
+      ],
+      tip:'Drag to rotate the pouch, or use the view buttons to look at each side.' },
+  ];
+  const section = document.createElement('section');
+  section.className = 'subscription-coral-design subscription-alternate-designs';
+  section.setAttribute('aria-labelledby','subscription-coral-title');
+  section.innerHTML = `
+    <h3 id="subscription-coral-title" class="subscription-unboxing-title">Explore the Subscription Box</h3>
+    <div class="subscription-kit-view coral-kit-view">
+      <div class="subscription-toolbar">
+        <button type="button" class="subscription-toggle cursor-interaction" aria-expanded="false">Open the box</button>
+        <span class="subscription-state" aria-live="polite">A little adventure, waiting inside.</span>
+      </div>
+      <div class="subscription-scene">
+        <div class="subscription-camera">
+          <figure class="coral-top-down" hidden>
+            <div class="subscription-alternate-media">
+              <img src="${coralKitImages.topDown}" alt="Overhead view of the open subscription box with its refill pouch, squishy bottle, charms and Kitchen Explorer activity" width="560" height="572" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Top-Down View</figcaption>
+          </figure>
+          <button type="button" class="subscription-package cursor-interaction" aria-label="Open the subscription box" aria-expanded="false">
+            <span class="coherent-box-frame">
+              <img class="coherent-open-box" src="${items[0].image}" alt="Open bibipop! subscription box with the Kitchen Explorer kit">
+              <img class="coherent-closed-box" src="${coralKitImages.closed}" alt="Closed bibipop! subscription box">
+            </span>
+            <span class="package-action">Click to Open ↗</span>
+          </button>
+        </div>
+      </div>
+      <div class="subscription-caption">Select the lid or “Open the box” to discover the kit.</div>
+      <section class="subscription-inspect" aria-label="Subscription box component details" hidden>
+        <nav class="subscription-item-nav" aria-label="Explore the subscription box components"></nav>
+        <button type="button" class="subscription-return cursor-interaction">← Back to the kit</button>
+        <div class="subscription-inspect-grid has-interactive-model">
+          <div class="subscription-inspect-media is-interactive"></div>
+          <div class="subscription-inspect-copy">
+            <span class="eyebrow">bibipop! / THE SUBSCRIPTION</span>
+            <h3></h3>
+            <p class="subscription-role"></p>
+            <p class="coral-component-description"></p>
+            <p class="bottle-interaction-tip"></p>
+            <ul class="bp-reading-list"></ul>
+            <small></small>
+            <div class="coral-component-links"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="coral-closed-color" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <!-- Match the illuminated coral stock to #EE6A55 while retaining the photo's local shading. -->
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 -10 0 0 -3.7" result="coral" />
+          <feComponentTransfer in="SourceGraphic" result="graded">
+            <feFuncR type="linear" slope="1" intercept="0.03137255" />
+            <feFuncG type="linear" slope="1" intercept="0.00784314" />
+            <feFuncB type="linear" slope="1" intercept="0.01568627" />
+          </feComponentTransfer>
+          <feComposite in="graded" in2="coral" operator="in" result="stock" />
+          <feComposite in="SourceGraphic" in2="coral" operator="out" result="art" />
+          <feComposite in="stock" in2="art" operator="arithmetic" k2="1" k3="1" />
+        </filter>
+      </defs>
+    </svg>`;
+  const scene = section.querySelector('.subscription-scene');
+  const camera = section.querySelector('.subscription-camera');
+  const topDown = section.querySelector('.coral-top-down');
+  const lid = section.querySelector('.subscription-package');
+  const toggle = section.querySelector('.subscription-toggle');
+  const bar = section.querySelector('.subscription-toolbar');
+  const caption = section.querySelector('.subscription-caption');
+  const status = section.querySelector('.subscription-state');
+  const action = section.querySelector('.package-action');
+  const inspection = section.querySelector('.subscription-inspect');
+  const media = section.querySelector('.subscription-inspect-media');
+  const copy = section.querySelector('.subscription-inspect-copy');
+  const back = section.querySelector('.subscription-return');
+  const nav = section.querySelector('.subscription-item-nav');
+  const previewButtons = [];
+  const modelButtons = [];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = false;
+  let revealTimer = 0;
+  let returnFocus;
+  let loadedDocument;
+
+  function showModel(item, trigger) {
+    if (inspection.hidden) returnFocus = trigger;
+    const frame = document.createElement('iframe');
+    frame.className = 'subscription-coral-frame';
+    frame.title = item.title + ' in 3D';
+    frame.dataset.component = item.key;
+    const payload = document.getElementById('bp-payload-coral-kit');
+    if (payload) {
+      loadedDocument ||= new TextDecoder().decode(Uint8Array.from(atob(payload.textContent.trim()),c=>c.charCodeAt(0)));
+      frame.srcdoc = loadedDocument.replace('<html lang="en" class="site-embed">',
+        `<html lang="en" class="site-embed" data-model="${item.key}">`);
+    } else frame.src = 'assets/bibipop-coral-kit.html#model=' + item.key;
+    media.replaceChildren(frame);
+    copy.querySelector('h3').textContent = item.title;
+    copy.querySelector('.subscription-role').textContent = item.role;
+    copy.querySelector('.coral-component-description').textContent = item.description;
+    copy.querySelector('.bottle-interaction-tip').textContent = item.tip;
+    copy.querySelector('ul').replaceChildren(...item.points.map(point=>{
+      const line = document.createElement('li');
+      line.textContent = point;
+      return line;
+    }));
+    const note = copy.querySelector('small');
+    note.hidden = !item.note;
+    note.textContent = item.note || '';
+    copy.querySelector('.coral-component-links').replaceChildren(...(item.links || []).map(([label, view])=>{
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'subscription-gallery-link cursor-interaction';
+      button.textContent = label;
+      button.onclick = ()=>pickSection(view);
+      return button;
+    }));
+    items.forEach((entry,index)=>modelButtons[index].setAttribute('aria-pressed',String(entry===item)));
+    bar.hidden = scene.hidden = caption.hidden = true;
+    inspection.hidden = false;
+    inspection.classList.add('is-visible');
+    if (!nav.contains(trigger)) {
+      inspection.scrollIntoView({block:'start',behavior:'instant'});
+      back.focus({preventScroll:true});
+    }
+  }
+
+  function closeInspection(restoreFocus = true) {
+    if (inspection.hidden) return false;
+    inspection.classList.remove('is-visible');
+    inspection.hidden = true;
+    media.replaceChildren();
+    bar.hidden = scene.hidden = caption.hidden = false;
+    if (restoreFocus) returnFocus?.focus({preventScroll:true});
+    return true;
+  }
+
+  function setOpen(next) {
+    open = next;
+    clearTimeout(revealTimer);
+    scene.classList.toggle('opening',open);
+    scene.classList.toggle('revealed',open);
+    scene.classList.remove('unpacked');
+    topDown.hidden = true;
+    for (const button of previewButtons) button.hidden = true;
+    const expanded = String(open);
+    lid.setAttribute('aria-expanded',expanded);
+    toggle.setAttribute('aria-expanded',expanded);
+    lid.setAttribute('aria-label',open?'Explore the subscription box in 3D':'Open the subscription box');
+    toggle.textContent = open?'Close the box':'Open the box';
+    action.textContent = open?'Explore the Box ↗':'Click to Open ↗';
+    status.textContent = open?'Your kit, ready to explore.':'A little adventure, waiting inside.';
+    caption.textContent = open?'Select a component to explore it in 3D.':'Select the lid or “Open the box” to discover the kit.';
+    if (open) revealTimer = setTimeout(()=>{
+      topDown.hidden = false;
+      for (const button of previewButtons) button.hidden = false;
+      // Apply the initial tile positions before their reveal transition.
+      scene.getBoundingClientRect();
+      scene.classList.add('unpacked');
+    },reduceMotion.matches?0:400);
+  }
+
+  items.forEach((item,index)=>{
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'cursor-interaction';
+    tab.textContent = item.title;
+    tab.setAttribute('aria-pressed','false');
+    tab.onclick = ()=>showModel(item,tab);
+    nav.append(tab);
+    modelButtons.push(tab);
+    if (index===0) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `subscription-item subscription-${item.key} cursor-interaction`;
+    button.hidden = true;
+    button.setAttribute('aria-label','Explore '+item.title.toLowerCase()+' in 3D');
+    button.innerHTML = `<img src="${item.image}" alt=""><span>${item.title} ↗</span>`;
+    button.onclick = ()=>showModel(item,button);
+    camera.append(button);
+    previewButtons.push(button);
+  });
+  toggle.onclick = ()=>setOpen(!open);
+  lid.onclick = ()=>open?showModel(items[0],lid):setOpen(true);
+  back.onclick = ()=>closeInspection();
+  return { section, closeInspection, dispose:()=>{
+    clearTimeout(revealTimer);
+    closeInspection(false);
+  }};
+}
+
+/* CORAL KIT END */
 function renderSubscriptionFeature(initialView=0){
+ const coralKit=renderCoralKit(pickSection),coralDesign=coralKit.section;
  uiSelectView('subscription',initialView);
  disposeSubscription();detail.classList.add('subscription-feature');feature.replaceChildren();
  const navigation=document.createElement('div');navigation.className='subscription-navigation';
  const kitView=document.createElement('div');kitView.className='subscription-kit-view';
- const unboxingTitle=document.createElement('h3');
+ const unboxingTitle=document.createElement('h4');
  unboxingTitle.id='subscription-unboxing-title';
  unboxingTitle.className='subscription-unboxing-title';
  unboxingTitle.textContent='Explore the Space-Themed Box';
  kitView.setAttribute('aria-labelledby',unboxingTitle.id);
  const introduction=document.createElement('section');introduction.className='subscription-context';introduction.setAttribute('aria-labelledby','subscription-context-title');
- introduction.innerHTML="<span class=\"eyebrow\">THE IDEA BEHIND THE BOX</span><h3 id=\"subscription-context-title\">A Little Refill. A New Discovery.</h3><p>bibipop! combines regular gummy refills with an activity for parents and children to enjoy together.</p><div class=\"subscription-context-steps\"><article><span class=\"subscription-context-number\" aria-hidden=\"true\">01</span><h4>Gummy Refills</h4><ul class=\"bp-reading-list\"><li>A pouch of <strong>30 gummies</strong> each month.</li><li>Packaging follows the brand guidelines.</li><li>Nutritional information goes on the back of the pouch.</li></ul></article><article><span class=\"subscription-context-number\" aria-hidden=\"true\">02</span><h4>A Monthly Activity</h4><ul class=\"bp-reading-list\"><li>A changing activity or addition in each delivery.</li><li>Puzzles, creative projects and shared discoveries.</li><li>Opportunities to collaborate with children’s wellness brands.</li></ul></article><article><span class=\"subscription-context-number\" aria-hidden=\"true\">03</span><h4>A First-Month Extra</h4><p>A <strong>gummy keychain</strong> is included in the first month.</p><p>The squishy bottle is a companion product; the keychain is included in the first month.</p></article></div><h4 class=\"subscription-rationale-title\">Why Families Would Subscribe</h4><div class=\"village-card-grid two\"><article class=\"village-info-card\"><h4>Time Together, Beyond the Refill</h4><p>Gummies alone are easy to compare on price. Shared activities give the subscription a family experience of its own.</p></article><article class=\"village-info-card\"><h4>Something New to Look Forward To</h4><p>Refills alone can feel repetitive. Changing the activity each month gives families a reason to anticipate the next delivery and stay subscribed.</p></article></div><p class=\"subscription-context-invitation\">Open the space-themed box below to explore the kit, then discover the design in the main bibipop! colours.</p>";
+ introduction.innerHTML="<span class=\"eyebrow\">THE IDEA BEHIND THE BOX</span><h3 id=\"subscription-context-title\">A Little Refill. A New Discovery.</h3><p>bibipop! combines regular gummy refills with an activity for parents and children to enjoy together.</p><div class=\"subscription-context-steps\"><article><span class=\"subscription-context-number\" aria-hidden=\"true\">01</span><h4>Gummy Refills</h4><ul class=\"bp-reading-list\"><li>A pouch of <strong>30 gummies</strong> each month.</li><li>Packaging follows the brand guidelines.</li><li>Nutritional information goes on the back of the pouch.</li></ul></article><article><span class=\"subscription-context-number\" aria-hidden=\"true\">02</span><h4>A Monthly Activity</h4><ul class=\"bp-reading-list\"><li>A changing activity or addition in each delivery.</li><li>Puzzles, creative projects and shared discoveries.</li><li>Opportunities to collaborate with children’s wellness brands.</li></ul></article><article><span class=\"subscription-context-number\" aria-hidden=\"true\">03</span><h4>A First-Month Extra</h4><p>A <strong>gummy keychain</strong> is included in the first month.</p><p>The squishy bottle is a companion product; the keychain is included in the first month.</p></article></div><h4 class=\"subscription-rationale-title\">Why Families Would Subscribe</h4><div class=\"village-card-grid two\"><article class=\"village-info-card\"><h4>Time Together, Beyond the Refill</h4><p>Gummies alone are easy to compare on price. Shared activities give the subscription a family experience of its own.</p></article><article class=\"village-info-card\"><h4>Something New to Look Forward To</h4><p>Refills alone can feel repetitive. Changing the activity each month gives families a reason to anticipate the next delivery and stay subscribed.</p></article></div><p class=\"subscription-context-invitation\">Open the subscription box below to explore the refill, squishy bottle and Kitchen Explorer activity.</p>";
  // Keep the introduction outside the positioned unboxing stage.
 
- const topDownBoxArt="assets/subscription-top-down.png";
- const alternateDesigns=document.createElement('section');alternateDesigns.className='subscription-alternate-designs';
- alternateDesigns.setAttribute('aria-labelledby','subscription-alternate-title');
- alternateDesigns.innerHTML=`<h3 id="subscription-alternate-title">Box Design with Main bibipop! Colours</h3><div class="subscription-alternate-grid"><figure><div class="subscription-alternate-media"><img src="${finalisedBoxArt}" alt="Coral bibipop! box with a gummy refill pouch, squishy bottle, charms and Kitchen Explorer cards" width="1262" height="1404" loading="lazy" decoding="async"></div><figcaption><h4>Coral Box</h4></figcaption></figure><figure><div class="subscription-alternate-media"><img src="${topDownBoxArt}" alt="Top-down view of the refill pouch, squishy bottle, charms and open Kitchen Explorer activity" width="785" height="586" loading="lazy" decoding="async"></div><figcaption><h4>Top-Down View</h4></figcaption></figure></div>`;
  const information=document.createElement('div');information.className='subscription-information';information.hidden=true;
- const sectionBar=groupedSectionNavigation([{label:'Explore the Kit',items:[{value:0,label:'Explore the Kit'}]},{label:'Monthly Additions',items:[{value:1,label:'Activity Examples'},{value:2,label:'Bottle & Charms'}]},{label:'Box Planning',items:[{value:5,label:'Box Dimensions & Template'},{value:3,label:'Logistics'},{value:4,label:'Activity Costs'}]}],0,pickSection,'Subscription sections');sectionBar.querySelector('.feature-hint')?.remove();navigation.append(sectionBar);const spaceDesign=document.createElement('section');spaceDesign.className='subscription-space-design';spaceDesign.setAttribute('aria-labelledby',unboxingTitle.id);spaceDesign.append(unboxingTitle,kitView);feature.append(navigation,introduction,spaceDesign,alternateDesigns,information);
+ const sectionBar=groupedSectionNavigation([{label:'Explore the Kit',items:[{value:0,label:'Explore the Kit'}]},{label:'Monthly Additions',items:[{value:1,label:'Activity Examples'},{value:2,label:'Bottle & Charms'}]},{label:'Box Planning',items:[{value:5,label:'Box Dimensions & Template'},{value:3,label:'Logistics'},{value:4,label:'Activity Costs'}]}],0,pickSection,'Subscription sections');sectionBar.querySelector('.feature-hint')?.remove();navigation.append(sectionBar);const spaceDesign=document.createElement('section');spaceDesign.className='subscription-space-design subscription-alternate-designs';spaceDesign.setAttribute('aria-labelledby','subscription-alternative-designs-title');
+ const alternateTitle=document.createElement('h3');alternateTitle.id='subscription-alternative-designs-title';
+ alternateTitle.textContent='Alternative Designs';const spaceIntro=document.createElement('p');
+ spaceIntro.textContent='See how the subscription box could look in a space-themed month.';
+ spaceDesign.append(alternateTitle,unboxingTitle,spaceIntro,kitView);feature.append(navigation,introduction,coralDesign,spaceDesign,information);
  let section=0;
  function pickSection(index,activityId=null){
   if(inspecting||opening)return;
   uiSelectView('subscription',index);section=index;sectionBar.update(index);
-  spaceDesign.hidden=index!==0;introduction.hidden=index!==0;unboxingTitle.hidden=index!==0;kitView.hidden=index!==0;alternateDesigns.hidden=index!==0;information.hidden=index===0;
-  if(index===0){information.replaceChildren();if(selected===0||selected===1)requestAnimationFrame(()=>{if(!cancelled&&section===0)mountBottleViewer(selected);});}
+  coralDesign.hidden=index!==0; if(index!==0)coralKit.closeInspection(false);
+  spaceDesign.hidden=index!==0;introduction.hidden=index!==0;unboxingTitle.hidden=index!==0;kitView.hidden=index!==0;information.hidden=index===0;
+  if(index===0){information.replaceChildren();if(selected!==null && items[selected].key!=='booklet'){const kind=items[selected].key;requestAnimationFrame(()=>{if(!cancelled&&section===0)mountBottleViewer(kind);});}}
   else{clearBottleViewer();information.replaceChildren(renderSubscriptionInformation(index,pickSection,activityId));}
  }
 
@@ -2586,12 +2875,13 @@ function renderSubscriptionFeature(initialView=0){
  const packageButton=document.createElement('button');packageButton.type='button';packageButton.className='subscription-package cursor-interaction';packageButton.setAttribute('aria-label','Open the bibipop! subscription box');packageButton.setAttribute('aria-expanded','false');
  packageButton.innerHTML=`<span class="coherent-box-frame"><img class="coherent-open-box" src="${assets.box}" alt="Open bibipop! box with its printed inner lid, refill and booklet"><img class="coherent-closed-box" src="assets/preview-38b7c547db28322b1d25.png" decoding="async" alt="Closed bibipop! subscription box"></span><span class="package-action">Click to open ↗</span>`;camera.append(packageButton);
  const items=[
-  {key:'box',title:'The monthly box',image:assets.box,role:'Refills and a new activity each month.',description:'Each delivery combines gummy refills with a changing activity for parents and children to try together.',points:['Saves parents from reordering each month.','Introduces a new activity or theme each month.','Gives families something to enjoy together when the box arrives.'],note:'Final box contents and costs to be confirmed.'},
-  {key:'bottle',title:'The squishy bottle',image:assets.bottle,role:'A familiar daily companion.',description:'Children use the personalised squishy bottle in their daily bibipop! routine.',points:['A recognisable bibipop! bottle children can make their own.','A soft-touch space theme with playful attached charms.','Attach customised Village charms or collect surprise blind-box designs.'],note:'Bottle design checks pending: construction, secure access, food contact and age suitability.'},
-  {key:'booklet',title:'The activity booklet',image:assets.booklet,role:'A little time to explore together.',description:'Puzzles, creative projects and discovery activities give families something new to explore with each delivery.',points:['Explore a planet maze together.','Draw and imagine a dream planet.','Refresh themes and activities over time.']}
+  {key:'box',title:'The Space-Themed Box',image:assets.box,description:'A design for a space-themed month, with a night-sky print and an illustrated solar system inside the lid.'},
+  {key:'bottle',title:'The Space-Themed Bottle',image:assets.bottle,description:'The alternative bottle has a navy galaxy print and space-themed charms.'},
+  {key:'booklet',title:'The Space Mission Booklet',image:assets.booklet,description:'Find your way through a planet maze, then draw and imagine your own planet.'},
+  {key:'pouch',title:'The Space-Themed Gummy Refill',previewLabel:'The Gummy Refill',image:"assets/space-themed-gummy-refill.webp",description:'The monthly gummy refill comes in a resealable navy pouch illustrated with an astronaut, planets and stars.'},
  ];
  const itemButtons=[packageButton];
- for(let i=1;i<items.length;i++){const item=items[i],button=document.createElement('button');button.type='button';button.className=`subscription-item subscription-${item.key} cursor-interaction`;button.setAttribute('aria-label','Explore '+item.title.toLowerCase());button.innerHTML=`<img src="${item.image}" alt="${item.title}"><span>${item.title} ↗</span>`;button.hidden=true;button.onclick=()=>inspectItem(i,button);camera.append(button);itemButtons.push(button);}
+ for(let i=1;i<items.length;i++){const item=items[i],button=document.createElement('button');button.type='button';button.className=`subscription-item subscription-${item.key} cursor-interaction`;button.setAttribute('aria-label','Explore '+item.title.toLowerCase());button.innerHTML=`<img src="${item.image}" alt=""><span>${item.previewLabel || item.title} ↗</span>`;button.hidden=true;button.onclick=()=>inspectItem(i,button);camera.append(button);itemButtons.push(button);}
  const hint=document.createElement('div');hint.className='subscription-caption';hint.textContent='Select the lid or “Open the box” to discover the kit.';kitView.append(hint);
  const focused=document.createElement('section');focused.className='subscription-inspect';focused.hidden=true;focused.setAttribute('aria-label','Subscription item details');
  const back=document.createElement('button');back.type='button';back.className='subscription-return cursor-interaction';back.textContent='↙ Back to the kit';focused.append(back);
@@ -2599,14 +2889,14 @@ function renderSubscriptionFeature(initialView=0){
  const media=document.createElement('div');media.className='subscription-inspect-media';grid.append(media);
  const picture=document.createElement('img');picture.className='subscription-inspect-image';media.append(picture);
  const viewerSlot=document.createElement('div');viewerSlot.className='subscription-bottle-viewer';viewerSlot.hidden=true;media.append(viewerSlot);
- let bottleViewer=null,viewerGeneration=0,viewerKind=1;
+ let bottleViewer=null,viewerGeneration=0,viewerKind='bottle';
  const viewerStatus=document.createElement('p');viewerStatus.className='bottle-load-state';viewerStatus.setAttribute('role','status');viewerStatus.hidden=true;media.append(viewerStatus);
  const retryViewer=document.createElement('button');retryViewer.type='button';retryViewer.className='bottle-retry';retryViewer.textContent='Load the 3D bottle';retryViewer.hidden=true;retryViewer.onclick=()=>mountBottleViewer(viewerKind,true);media.append(retryViewer);
  function clearBottleViewer(){viewerGeneration++;if(bottleViewer){bottleViewer.dispose();bottleViewer=null;}viewerSlot.replaceChildren();viewerSlot.hidden=true;viewerStatus.hidden=true;retryViewer.hidden=true;picture.hidden=false;media.classList.remove('is-interactive');grid.classList.remove('has-interactive-model');}
- async function mountBottleViewer(kind=1, requested=false){
+ async function mountBottleViewer(kind, requested=false){
   viewerKind=kind;
   clearBottleViewer();
-  const label=kind===0?'box':'bottle';
+  const label=kind==='pouch'?'gummy refill':kind;
   retryViewer.textContent='Load the 3D '+label;
   if(!requested&&preferStillPreview()){
    retryViewer.hidden=false;
@@ -2643,18 +2933,18 @@ function renderSubscriptionFeature(initialView=0){
  }
  const copy=document.createElement('div');copy.className='subscription-inspect-copy';grid.append(copy);focused.append(grid);
  const nav=document.createElement('nav');nav.className='subscription-item-nav';nav.setAttribute('aria-label','Explore subscription components');items.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='cursor-interaction';b.textContent=item.title;b.setAttribute('aria-pressed','false');b.onclick=()=>switchItem(i);nav.append(b)});focused.prepend(nav);kitView.append(focused);
- function fill(i){clearBottleViewer();const item=items[i];picture.src=item.image;picture.alt=item.title;copy.innerHTML=`<span class="eyebrow">bibipop! / THE SUBSCRIPTION</span><h3>${item.title}</h3><p class="subscription-role">${item.role}</p><p>${item.description}</p>${i===0?'<p class="bottle-interaction-tip">Drag to turn the box. Choose “Inspect contents” to see the refill and booklet.</p>':i===1?'<p class="bottle-interaction-tip">Give it a squeeze. Press and hold any spot on the bottle, then release. Drag to turn it around.</p>':''}<ul>${item.points.map(p=>`<li>${p}</li>`).join('')}</ul>${item.note?'<small>'+item.note+'</small>':''}<button type="button" class="subscription-gallery-link">${i===1?'Explore Bottle & Charms':'Explore All Activity Examples'} ↗</button>`;copy.querySelector('.subscription-gallery-link').addEventListener('click',()=>pickSection(i===1?2:1));if(i===0){const specs=document.createElement('button');specs.type='button';specs.className='subscription-gallery-link bp-box-spec-link';specs.textContent='Box Dimensions & Template ↗';specs.onclick=()=>pickSection(5);copy.append(specs);}if(i===0||i===1)mountBottleViewer(i);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
+ function fill(i){clearBottleViewer();const item=items[i];picture.src=item.image;picture.alt=item.title;copy.innerHTML='<h3>'+item.title+'</h3><p>'+item.description+'</p>';if(item.key==='pouch'){const tip=document.createElement('p');tip.className='bottle-interaction-tip';tip.textContent='Drag to rotate the pouch, or use the buttons to see each side.';copy.append(tip);}if(item.key!=='booklet')mountBottleViewer(item.key);nav.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
  async function setOpen(next){if(opening||inspecting||selected!==null||opened===next)return;opening=true;toggle.disabled=true;packageButton.disabled=true;
-  if(next){scene.classList.add('opening');status.textContent='Opening your little adventure…';await wait(780);if(cancelled)return;scene.classList.add('revealed');for(let i=1;i<itemButtons.length;i++)itemButtons[i].hidden=false;await new Promise(requestAnimationFrame);scene.classList.add('unpacked');await wait(420);if(cancelled)return;opened=true;toggle.textContent='Close the box';packageButton.setAttribute('aria-label','Explore the monthly box');packageButton.querySelector('.package-action').textContent='Explore the box ↗';status.textContent='Your kit, ready to explore.';hint.textContent='Select the box, bottle or activity booklet to look closer.';}
+  if(next){scene.classList.add('opening');status.textContent='Opening your little adventure…';await wait(780);if(cancelled)return;scene.classList.add('revealed');for(let i=1;i<itemButtons.length;i++)itemButtons[i].hidden=false;await new Promise(requestAnimationFrame);scene.classList.add('unpacked');await wait(420);if(cancelled)return;opened=true;toggle.textContent='Close the box';packageButton.setAttribute('aria-label','Explore the monthly box');packageButton.querySelector('.package-action').textContent='Explore the box ↗';status.textContent='Your kit, ready to explore.';hint.textContent='Select any item to look closer.';}
   else{scene.classList.remove('unpacked');status.textContent='Packing up…';await wait(300);if(cancelled)return;for(let i=1;i<itemButtons.length;i++)itemButtons[i].hidden=true;scene.classList.remove('revealed');await wait(250);if(cancelled)return;scene.classList.remove('opening');await wait(780);if(cancelled)return;opened=false;toggle.textContent='Open the box';packageButton.setAttribute('aria-label','Open the bibipop! subscription box');packageButton.querySelector('.package-action').textContent='Click to open ↗';status.textContent='A little adventure, waiting inside.';hint.textContent='Select the lid or “Open the box” to discover the kit.';}
   toggle.setAttribute('aria-expanded',String(opened));packageButton.setAttribute('aria-expanded',String(opened));toggle.disabled=false;packageButton.disabled=false;opening=false;
  }
  async function inspectItem(i,button){if(!opened||opening||inspecting||selected!==null)return;inspecting=true;selected=i;fill(i);camera.style.transform='none';scene.inert=true;toggle.disabled=true;bar.hidden=true;hint.hidden=true;focused.hidden=false;await new Promise(requestAnimationFrame);focused.classList.add('is-visible');await wait(300);if(cancelled)return;scene.hidden=true;inspecting=false;back.focus({preventScroll:true});}
  async function returnToKit(){if(inspecting||selected===null)return;inspecting=true;const last=selected;scene.hidden=false;focused.classList.remove('is-visible');await wait(300);if(cancelled)return;clearBottleViewer();focused.hidden=true;camera.style.transform='none';scene.inert=false;selected=null;inspecting=false;toggle.disabled=false;bar.hidden=false;hint.hidden=false;itemButtons[last].focus({preventScroll:true});}
  async function switchItem(i){if(inspecting||selected===i)return;inspecting=true;grid.classList.add('changing');await wait(160);if(cancelled)return;fill(i);selected=i;grid.classList.remove('changing');await wait(180);inspecting=false;}
- startSubscriptionOpening=()=>{if(section===0)setOpen(true);};toggle.onclick=()=>setOpen(!opened);packageButton.onclick=()=>opened?inspectItem(0,packageButton):setOpen(true);back.onclick=returnToKit;
- function escape(e){const dialog=feature.querySelector('dialog[open]');if(e.key==='Escape'&&dialog){e.preventDefault();e.stopImmediatePropagation();dialog.close();return;}if(e.key==='Escape'&&selected!==null){e.preventDefault();e.stopImmediatePropagation();returnToKit();}}
- if(initialView)pickSection(initialView);root.addEventListener('keydown',escape,true);disposeSubscription=()=>{cancelled=true;clearBottleViewer();startSubscriptionOpening=()=>{};root.removeEventListener('keydown',escape,true);};
+ toggle.onclick=()=>setOpen(!opened);packageButton.onclick=()=>opened?inspectItem(0,packageButton):setOpen(true);back.onclick=returnToKit;
+ function escape(e){const dialog=feature.querySelector('dialog[open]');if(e.key==='Escape'&&dialog){e.preventDefault();e.stopImmediatePropagation();dialog.close();return;}if(e.key==='Escape'&&coralKit.closeInspection()){e.preventDefault();e.stopImmediatePropagation();return;}if(e.key==='Escape'&&selected!==null){e.preventDefault();e.stopImmediatePropagation();returnToKit();}}
+ if(initialView)pickSection(initialView);root.addEventListener('keydown',escape,true);disposeSubscription=()=>{cancelled=true;coralKit.dispose();clearBottleViewer();root.removeEventListener('keydown',escape,true);};
 }
 
 
@@ -2710,7 +3000,7 @@ async function switchChapter(key, focusSelector = false) {
    outgoing.cancel();
    await spatialFinish([incoming, backdrop]);
   }
-  if (key === 'subscription') startSubscriptionOpening();
+
   uiWriteRoute(key, uiView(key));
   detail.querySelector(focusSelector ? '.bp-chapter-field select' : '.back').focus({preventScroll:true});
  } finally {
@@ -2767,7 +3057,7 @@ async function enter(key){
  animations.forEach(animation=>animation.cancel());
  busy=false;
  detail.querySelector('.back').focus({preventScroll:true});
- if(key==='subscription')startSubscriptionOpening();
+
  root.removeAttribute('aria-busy');await uiRestorePosition(key,uiView(key),true);uiWriteRoute(key,uiView(key));
 }
 async function leave(options={}){
