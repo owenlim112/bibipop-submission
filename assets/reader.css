@@ -1,0 +1,21 @@
+/* Shared reading controls use the same type, cream and green as the overview. */
+@font-face{font-family:Sniglet;src:url(passport-sniglet-800.ttf) format('truetype');font-weight:800;font-display:swap}
+.bp-documents{font:700 1rem/1.6 Nunito,sans-serif;color:#315744;max-width:40rem;margin:6vh auto;padding:24px}
+.bp-documents a,#bibipop-demo .chapter-pdf{color:#315744;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;font:900 14px/1.45 Nunito,sans-serif}
+#bibipop-demo .bp-unbox-jump,#bibipop-demo .kit-poster button{font:900 14px/1.35 Nunito,sans-serif;border:none;border-radius:24px;background:#315744;color:#fffbf0;padding:12px 20px;min-height:44px;cursor:pointer}
+#bibipop-demo .bp-unbox-jump{display:block;margin:16px 0 22px}
+#bibipop-demo .bp-unbox-jump:hover,#bibipop-demo .kit-poster button:hover{background:#224331}
+#bibipop-demo .subscription-coral-design{scroll-margin-top:160px}
+#bibipop-demo .subscription-coral-design .subscription-inspect-media{position:relative}
+#bibipop-demo .is-loading-model .subscription-coral-frame{visibility:hidden;pointer-events:none}
+#bibipop-demo .kit-poster:not([hidden]){display:grid;align-content:center;justify-items:center;gap:12px;min-height:350px;padding:16px;box-sizing:border-box}
+#bibipop-demo .is-loading-model .kit-poster{position:absolute;inset:0;z-index:1}
+#bibipop-demo .kit-poster img{display:block;width:100%;height:clamp(155px,30svh,350px);object-fit:contain}
+#bibipop-demo .kit-poster p{margin:0;text-align:center;font:800 15px/1.45 Nunito,sans-serif}
+#bibipop-demo .kit-poster[hidden],#bibipop-demo .kit-poster button[hidden]{display:none}
+@media(max-width:600px){
+ #bibipop-demo .detail.subscription-feature .subscription-coral-design .subscription-item-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+ #bibipop-demo .detail.subscription-feature .subscription-coral-design .subscription-item-nav button{width:100%;min-width:0;min-height:44px;padding:6px;font-size:12px;white-space:normal}
+ #bibipop-demo .detail .bottom{gap:8px;flex-wrap:wrap}
+}
+
