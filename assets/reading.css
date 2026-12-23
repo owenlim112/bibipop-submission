@@ -1,0 +1,139 @@
+/* Reader controls follow the site's cream, fern, lilac and coral palette. */
+#bibipop-demo .reading-menu,
+#bibipop-demo .reading-cards,
+#bibipop-demo .reading-guide[hidden],
+#bibipop-demo .reading-prev[hidden],
+#bibipop-demo .reading-rows[hidden] {display:none}
+#bibipop-demo .detail .subscription-coral-design {margin-top:12px;scroll-margin-top:170px}
+#bibipop-demo .detail .subscription-coral-design + .subscription-context {margin:28px 0}
+#bibipop-demo .detail .subscription-coral-design .subscription-toggle.bp-unbox-jump {margin:0;white-space:nowrap}
+#bibipop-demo .detail .reading-price-link {
+ display:inline-flex;align-items:center;min-height:44px;font:900 15px/1.4 Nunito,sans-serif;color:#315744;
+ margin-top:14px;text-decoration-thickness:1px;text-underline-offset:4px
+}
+#bibipop-demo .detail .bottom.reading-guided {
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+ background:#fffcf4;border:1px solid #31574426;border-radius:24px;
+ padding:clamp(18px,2.4vw,30px);gap:14px;box-sizing:border-box
+}
+#bibipop-demo .reading-guide {grid-column:1/-1}
+#bibipop-demo .reading-guide-header {display:flex;gap:16px;align-items:center}
+#bibipop-demo .reading-step {font:900 14px/1.3 Nunito,sans-serif;color:#315744}
+#bibipop-demo .reading-guide progress {height:8px;width:clamp(80px,22vw,300px);accent-color:#a95f73;border:0;background-color:#eadfe6;border-radius:8px;overflow:hidden}
+#bibipop-demo .reading-guide progress::-webkit-progress-bar{background-color:#eadfe6}
+#bibipop-demo .reading-guide progress::-webkit-progress-value{background-color:#a95f73;border-radius:8px}
+#bibipop-demo .reading-guide progress::-moz-progress-bar{background:#a95f73}
+#bibipop-demo .reading-guide .reading-exit {
+ margin-left:auto;min-height:44px;background:none;font:800 13px/1.2 Nunito,sans-serif;
+ color:#52695d;border:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer
+}
+#bibipop-demo .detail .reading-guide p {font:900 clamp(19px,2vw,25px)/1.28 Nunito,sans-serif;max-width:42ch;color:#315744;margin:4px 0 10px;text-wrap:balance}
+#bibipop-demo .detail .reading-prev {min-height:44px;color:#315744;font:900 14px/1.35 Nunito,sans-serif;padding:8px 16px;border:1px solid #31574440;border-radius:25px;background:none;cursor:pointer}
+#bibipop-demo .detail .bottom.reading-guided .next {grid-column:3;min-height:44px;white-space:normal;text-wrap:balance}
+#bibipop-demo .detail .bottom .chapter-pdf {justify-self:start}
+#bibipop-demo .detail .reading-prev:hover,#bibipop-demo .detail .reading-switch:hover {background:#e5f1e5}
+
+/* The closed lid needs less space than the full set of contents. */
+#bibipop-demo .detail .coral-kit-view:has(.subscription-scene:not(.opening)):not(:has(.subscription-inspect.is-visible)) {
+ height:clamp(340px,52svh,540px)
+}
+#bibipop-demo .detail .coral-kit-view .coherent-closed-box {transform:translateY(-3%) scale(.86)}
+@media screen and (max-width:800px) {
+ #bibipop-demo .detail .coral-kit-view:has(.subscription-scene:not(.opening)):not(:has(.subscription-inspect.is-visible)) {height:clamp(310px,90vw,480px)}
+ #bibipop-demo .detail .coral-kit-view .subscription-scene:not(.opening) .subscription-package {height:94%}
+}
+
+/* Choose any section without having to scroll back to the chapter intro. */
+body:has(.reading-sheet[open]) {overflow:hidden}
+.reading-sheet {padding:0;width:min(92vw,480px);max-width:none;max-height:76svh;border-radius:24px;border:1px solid #31574420;box-shadow:0 20px 90px #23362539;background:#fffbf0;color:#315744;font:700 16px/1.45 Nunito,sans-serif;overscroll-behavior:contain}
+.reading-sheet::backdrop {background:#132b2590}
+.reading-sheet .reading-sheet-head {display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;position:sticky;top:0;background:#fffbf0;border-bottom:1px solid #31574426;z-index:1}
+.reading-sheet h2 {font:900 21px/1.15 Nunito,sans-serif;margin:0;color:#315744;text-wrap:balance}
+.reading-sheet button {border:0;color:#315744;background:transparent;min-height:44px;font:900 15px/1.35 Nunito,sans-serif;cursor:pointer}
+.reading-sheet button:focus-visible {outline:3px solid #a95f73;outline-offset:2px}
+.reading-sheet .reading-close {border-radius:24px;background:#e4f0e6;padding:9px 17px}
+.reading-sheet .reading-links {display:grid;gap:4px;padding:14px 16px 22px}
+.reading-sheet .reading-links h3 {font:900 13px/1.4 Nunito,sans-serif;color:#895064;margin:14px 10px 2px}
+.reading-sheet .reading-links h3:first-child {margin-top:0}
+.reading-sheet .reading-page {display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 12px;border-radius:13px;scroll-margin:92px 0 12px}
+.reading-sheet .reading-page[aria-current] {background:#315744;color:#fffbf0}
+.reading-sheet .reading-page[aria-current]::after {content:'✓';margin-left:12px}
+.reading-sheet .reading-page:not([aria-current]):hover {background:#f3eafa}
+
+@media screen and (max-width:800px) {
+ #bibipop-demo .detail .toolbar:has(.reading-menu) {display:flex;gap:6px;flex-wrap:nowrap;padding:6px 7px;align-items:center}
+ #bibipop-demo .detail .toolbar:has(.reading-menu) .count {display:none}
+ #bibipop-demo .detail .toolbar .reading-menu {display:flex;align-items:center;justify-content:center;min-height:44px;background:#315744;color:#fffbf0;border:0;border-radius:14px;font:900 13px/1.3 Nunito,sans-serif;padding:8px 13px;cursor:pointer}
+ #bibipop-demo .detail .toolbar:has(.reading-menu) .bp-chapter-field {flex:1;min-width:0;margin:0}
+ #bibipop-demo .detail .toolbar:has(.reading-menu) .bp-chapter-field>span {display:none}
+ #bibipop-demo .detail .toolbar:has(.reading-menu) .bp-chapter-field select {min-height:44px;min-width:0;max-width:100%;width:100%;font-size:13px;padding:8px 4px 8px 10px}
+ #bibipop-demo .detail .toolbar:has(.reading-menu) .back {min-height:44px;font-size:12px;padding:8px}
+ #bibipop-demo .detail:not(.reading-up) :is(.subscription-navigation,.village-navigation,.bp-brand-navigation,.bp-strategy-sticky-nav) {position:relative;top:auto;z-index:1}
+ #bibipop-demo .detail.reading-up :is(.subscription-navigation,.village-navigation,.bp-brand-navigation,.bp-strategy-sticky-nav) {top:calc(var(--bp-toolbar-height,58px) + 12px)}
+ #bibipop-demo .detail .subscription-coral-design,
+ #bibipop-demo .detail .coral-kit-view .subscription-inspect {scroll-margin-top:80px}
+ #bibipop-demo .detail .subscription-coral-design {padding:14px}
+ #bibipop-demo .detail .subscription-coral-design .subscription-unboxing-title {font-size:21px;margin:0 0 9px}
+ #bibipop-demo .detail .subscription-coral-design .coral-kit-view:not(:has(.subscription-inspect.is-visible)) {height:clamp(380px,103vw,530px)}
+ #bibipop-demo .detail .subscription-coral-design .subscription-toggle {font-size:13px;padding:9px 14px;min-height:44px}
+ #bibipop-demo .detail .subscription-coral-design .subscription-state {font-size:12px;line-height:1.35}
+ #bibipop-demo .detail .subscription-coral-design .subscription-caption {font-size:12px}
+ #bibipop-demo .detail .bottom.reading-guided {grid-template-columns:auto minmax(0,1fr);gap:12px}
+ #bibipop-demo .detail .bottom.reading-guided .chapter-pdf {grid-column:1/-1;grid-row:3;min-height:36px;justify-self:center;font-size:13px}
+ #bibipop-demo .detail .bottom.reading-guided .next {grid-column:2;grid-row:2;justify-self:end;font-size:14px;padding:10px 15px}
+ #bibipop-demo .detail .bottom.reading-guided .reading-prev {grid-column:1;grid-row:2}
+ #bibipop-demo .detail .reading-guide-header {gap:9px}
+ #bibipop-demo .reading-guide progress {flex:1;min-width:12px;width:auto}
+ #bibipop-demo .detail .reading-guide p {font-size:19px;margin-bottom:5px}
+ #bibipop-demo .detail .reading-step {font-size:13px}
+ #bibipop-demo .detail .reading-guide .reading-exit {font-size:12px;padding:0}
+ #bibipop-demo .detail .reading-hint,#bibipop-demo .detail .reading-original:not(.reading-full) {display:none}
+ #bibipop-demo .detail .reading-original.reading-full {margin-top:0}
+ #bibipop-demo .detail .reading-original .launch-table-hint {display:none}
+ #bibipop-demo .detail .reading-cards {display:block;min-width:0;color:#315744;margin:20px 0 26px}
+ #bibipop-demo .detail .reading-cards:has(.reading-rows[hidden]) {margin-bottom:10px}
+ #bibipop-demo .detail .reading-compare-head {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:12px}
+ #bibipop-demo .detail .reading-compare-head strong {flex:1 1 186px;color:#315744;font:900 17px/1.3 Nunito,sans-serif;text-wrap:balance}
+ #bibipop-demo .detail .reading-compare-head button {flex:none;font:900 13px/1.25 Nunito,sans-serif;color:#315744;min-height:44px;padding:8px 14px;border:1px solid #3157444d;border-radius:24px;background:#fffdf7;cursor:pointer}
+ #bibipop-demo .detail .reading-compare-head button[aria-pressed=true] {background:#e5f1e5}
+ #bibipop-demo .detail .reading-rows {display:grid;gap:12px}
+ #bibipop-demo .detail .reading-row {border-radius:15px;padding:0 14px 8px;border:1px solid #3157442b;background:#fffefa;min-width:0;overflow-wrap:anywhere}
+ #bibipop-demo .detail .reading-row .reading-row-title,#bibipop-demo .detail .reading-scenario {display:block;background:#e5f1e5;border-radius:14px 14px 0 0;font:900 16px/1.35 Nunito,sans-serif;margin:0 -14px 2px;padding:12px 14px;color:#315744}
+ #bibipop-demo .detail .reading-row:nth-child(even) .reading-row-title {background:#f4eef7}
+ #bibipop-demo .detail .reading-row.reading-total .reading-row-title {background:#315744;color:#fffaf0}
+ #bibipop-demo .detail .reading-row dl {margin:0;display:block}
+ #bibipop-demo .detail .reading-row dl>div {display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0;margin:0}
+ #bibipop-demo .detail .reading-row dl>div+div {border-top:1px solid #31574421}
+ #bibipop-demo .detail .reading-row dl>div.reading-prose {display:block}
+ #bibipop-demo .detail .reading-row dl dt {font:800 14px/1.45 Nunito,sans-serif;color:#52695d;margin:0}
+ #bibipop-demo .detail .reading-row dl dd {font:900 15px/1.45 Nunito,sans-serif;font-variant-numeric:tabular-nums;color:#315744;margin:0;text-align:right}
+ #bibipop-demo .detail .reading-row dl .reading-prose dd {font-weight:700;text-align:left;margin:4px 0 0}
+ #bibipop-demo .detail .reading-row dl dd :is(ul,p,h4) {margin:5px 0;font-size:15px;line-height:1.5}
+ #bibipop-demo .detail .reading-row dl dd ul {padding-left:19px}
+ #bibipop-demo .detail .reading-row .reading-highlight {background:#fcf0ce;margin:0 -14px;padding:12px 14px}
+ #bibipop-demo .detail .reading-row .reading-highlight dt {font-weight:900;color:#315744}
+ #bibipop-demo .detail .reading-picks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #bibipop-demo .detail .reading-picks:has(button:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #bibipop-demo .detail .reading-picks button {min-width:0;min-height:46px;padding:8px 4px;font:900 14px/1.25 Nunito,sans-serif;border:1px solid #3157443b;color:#315744;background:#fffbf0;cursor:pointer;border-radius:14px}
+ #bibipop-demo .detail .reading-picks button[aria-pressed=true] {background:#315744;color:#fffaf0}
+ #bibipop-demo .detail .reading-summary .reading-scenario {margin:0;border:1px solid #3157442b;border-bottom:none}
+ #bibipop-demo .detail .reading-summary .reading-row {border-radius:0 0 14px 14px}
+}
+@media screen and (max-width:365px) {
+ #bibipop-demo .detail .toolbar:has(.reading-menu) .bp-chapter-field select {font-size:12px;padding:6px}
+ #bibipop-demo .detail .toolbar .reading-menu {font-size:12px;padding:8px}
+ #bibipop-demo .detail .reading-row dl>div {flex-wrap:wrap;gap:3px 8px}
+ #bibipop-demo .detail .reading-row dl dd {text-align:left}
+ #bibipop-demo .detail .reading-picks button {font-size:13px}
+}
+
+
+/* Leave room for the cost ranges and keep the example links accessible. */
+@media screen and (max-width:800px) {
+ #bibipop-demo .detail .bp-capacity-table .village-plan-table {min-width:425px}
+ #bibipop-demo .detail .bp-activity-cost-table .village-plan-table tbody th {min-width:0;width:55%}
+ #bibipop-demo .detail .bp-activity-cost-table .village-plan-table :is(th,td) {padding-inline:8px;overflow-wrap:anywhere}
+}
+@media screen and (min-width:801px) {
+ #bibipop-demo .detail .bp-comparison .bp-visual-matrix:has(thead th:nth-child(2):last-child) {min-width:0;width:100%;table-layout:auto}
+}
