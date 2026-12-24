@@ -12,7 +12,7 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
     return node;
   };
 
-  // A short route through the proposal. Free browsing still advances by chapter.
+  // A short route through the proposal. Free browsing also offers page-by-page navigation.
   const stops = [
     ['brand', 0, 'Meet bibipop!', 'What would a family find inside its first box?'],
     ['subscription', 0, 'Open the Box', 'What makes this a subscription families would keep?'],
@@ -56,14 +56,16 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
     const view = Number(detail.dataset.uiView || 0);
     if (!key || !chapters[key]) return;
     index = stops.findIndex(([c,v])=>c===key && v===view);
-    if (index < 0) index = stops.findIndex(([c])=>c===key);
+    const detour=index<0;
+    if(detour)index=stops.findIndex(([c])=>c===key);
+    updatePager(key,view);
     guide.hidden = !guided;
     previous.hidden = !guided || !index;
     footer.classList.toggle('reading-guided',guided);
     if (guided) {
-      guideCount.textContent = 'Project tour · '+(index+1)+' of '+stops.length;
+      guideCount.textContent = detour ? 'Project tour · Exploring' : 'Project tour · '+(index+1)+' of '+stops.length;
       track.value = index + 1;
-      guideCopy.textContent = stops[index][3];
+      guideCopy.textContent = detour ? 'Continue the tour or exit to explore every page in this chapter.' : stops[index][3];
       next.textContent = stops[index+1] ? stops[index+1][2]+' →' : 'Return to Overview ↙';
     } else {
       const following = stops.slice(index+1).find(([c])=>c!==key);
@@ -96,6 +98,35 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
     return [{items:Array.from(buttons,(b,value)=>({
       value, label:b.firstChild.textContent.trim().replace(/^0?\d+\s*\/\s*/,'')
     }))}];
+  }
+  // Use the same order as the Pages dialog. Village and Box Planning
+  // intentionally group pages in a different order from their route numbers.
+  const pager=make('nav','reading-pager');
+  pager.setAttribute('aria-label','Browse this chapter');
+  pager.dataset.preserveCase='';
+  pager.hidden=true;
+  footer.before(pager);
+  function updatePager(key,view){
+    // The journey and the short tour already have their own sequential controls.
+    pager.hidden=true;
+    if(guided || key==='journey')return;
+    const pages=pageGroups().flatMap(group=>group.items);
+    const at=pages.findIndex(page=>page.value===view);
+    if(at<0 || pages.length<2)return;
+    const position=make('button','reading-index','Page '+(at+1)+' of '+pages.length);
+    position.setAttribute('aria-haspopup','dialog');
+    position.setAttribute('aria-label',position.textContent+'. Browse all pages in '+chapters[key].name);
+    position.onclick=()=>menu.click();
+    pager.replaceChildren(position);
+    for(const step of [-1,1]){
+      const page=pages[at+step];
+      if(!page)continue;
+      const link=make('button',step<0?'reading-before':'reading-after');
+      link.append(make('span','',step<0?'← Previous page':'Next page →'),make('strong','',page.label));
+      link.onclick=()=>visit(key,page.value,false);
+      if(step<0)pager.prepend(link);else pager.append(link);
+    }
+    pager.hidden=false;
   }
   menu.onclick=()=>{
     const key=detail.dataset.chapter;
@@ -217,8 +248,10 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
       node.querySelectorAll('br').forEach(n=>n.replaceWith(' '));
       return node.textContent.replace(/\s+/g,' ').trim();
     };
-    const name=table.caption ? clean(table.caption) : wrap.getAttribute('aria-label')||'Comparison';
     const heading=headers.map(clean);
+    const caption=table.caption ? clean(table.caption) : wrap.getAttribute('aria-label')||'Comparison';
+    // The first header becomes the row title in cards. Keep its currency visible.
+    const name=heading[0].includes('S$')&&!caption.includes('S$') ? caption+' (S$)' : caption;
     const revenue=wrap.classList.contains('bp-revenue-scenario-table');
     const pricing=wrap.classList.contains('bp-selling-price-table');
     const scenario=revenue||pricing;
@@ -236,12 +269,14 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
     if(!wrap.hasAttribute('tabindex'))wrap.tabIndex=0;
     if(!wrap.hasAttribute('aria-label'))wrap.setAttribute('aria-label',name);
     wrap.setAttribute('role','region');
+    switcher.setAttribute('aria-label','Full table · '+name);
     switcher.setAttribute('aria-pressed','false');
     switcher.onclick=()=>{
       const full=wrap.classList.toggle('reading-full');
       list.hidden=full;
       head.querySelector('strong').textContent=full?'Swipe to compare':name;
       switcher.textContent=full?'List view':'Full table';
+      switcher.setAttribute('aria-label',switcher.textContent+' · '+name);
       switcher.setAttribute('aria-pressed',String(full));
       if(full)wrap.scrollLeft=0;
     };
@@ -262,6 +297,7 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
         }else item.textContent=clean(cell);
         if(rich || item.textContent.length>32 || heading[i].length>29)field.className='reading-prose';
         if((revenue&&i===5)||(pricing&&i===2))field.classList.add('reading-highlight');
+        if(!item.textContent.trim()&&!item.children.length)continue;
         field.append(make('dt','',heading[i]),item);
         values.append(field);
       }
@@ -293,4 +329,3 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
     wrap.before(panel);
   }
 };
-

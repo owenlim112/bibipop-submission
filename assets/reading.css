@@ -201,3 +201,81 @@ body:has(.reading-sheet[open]) {overflow:hidden}
 @media screen and (max-width:365px) {
  #bibipop-demo .detail .journey-scrapbook .journey-jumps--celebration button {font-size:12px}
 }
+
+/* Page navigation uses the same order and names as the chapter index. */
+#bibipop-demo .reading-pager[hidden]{display:none}
+#bibipop-demo .detail .reading-pager:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:12px;align-items:center;width:100%;max-width:1360px;margin:32px auto 0;
+  border-block:1px solid #31574430;padding-block:18px;
+}
+#bibipop-demo .detail .reading-pager:not([hidden])+.bottom {
+  margin-top:16px;border-top:0;padding-top:0;
+}
+#bibipop-demo .reading-pager button{
+  font:900 16px/1.32 Nunito,sans-serif;color:#315744;background:#fffbf0;
+  border:1px solid #31574436;border-radius:18px;padding:12px 18px;
+  min-height:46px;min-width:0;max-width:100%;cursor:pointer;text-wrap:balance;
+}
+#bibipop-demo .reading-pager button span{display:block;font-size:13px;color:#755260;margin-bottom:3px}
+#bibipop-demo .reading-pager button strong{font-weight:900}
+#bibipop-demo .reading-pager .reading-index{
+  grid-column:2;grid-row:1;font-size:14px;background:transparent;
+  text-decoration:underline;text-underline-offset:4px;border-color:transparent
+}
+#bibipop-demo .reading-pager .reading-before{grid-column:1;grid-row:1;justify-self:start;text-align:left}
+#bibipop-demo .reading-pager .reading-after{grid-column:3;grid-row:1;justify-self:end;text-align:right}
+#bibipop-demo .reading-pager button:is(:focus-visible,:hover){background:#e5f1e5;border-color:#315744}
+#bibipop-demo .detail :is(h2,h3,h4,p)[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+#bibipop-demo .detail :is(h2,h3,h4){text-wrap:balance}
+#bibipop-demo .detail :is(.lead,.journey-theme,.launch-note,.mc-note,.subscription-deck-note,p,li){text-wrap:pretty}
+#bibipop-demo .detail :is(.launch-note,.mc-note,.subscription-deck-note,.gtm-research-context){line-height:1.65}
+#bibipop-demo .detail :is(.chapter-pdf,.next){min-height:44px}
+#bibipop-demo .detail .launch-table-hint{display:none}
+#bibipop-demo .detail .reading-row dd{font-variant-numeric:tabular-nums}
+@media (max-width:800px){
+  #bibipop-demo .detail .reading-compare-head strong{font-size:16px;line-height:1.35}
+  #bibipop-demo .detail .reading-row dt{font-size:13px;line-height:1.4}
+  #bibipop-demo .detail .reading-row dd{font-size:15px;line-height:1.48}
+  #bibipop-demo .detail .reading-row .reading-prose dd{font-size:15px;line-height:1.55}
+  #bibipop-demo .detail :is(.reading-switch,.reading-picks button){min-height:44px;font-size:13px}
+  #bibipop-demo .detail .reading-rows :is(.reading-total,.reading-summary) dd{font-weight:900}
+  #bibipop-demo .detail .reading-pager:not([hidden]){
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;
+    padding:4px 0 16px;margin-top:24px;align-items:stretch;
+  }
+  #bibipop-demo .reading-pager .reading-index{grid-column:1/-1;justify-self:center}
+  #bibipop-demo .reading-pager :is(.reading-before,.reading-after){
+    grid-row:2;grid-column:auto;justify-self:stretch;font-size:14px;line-height:1.3;padding:10px;
+  }
+  #bibipop-demo .reading-pager .reading-after{grid-column:2}
+  #bibipop-demo .reading-pager .reading-before:nth-last-child(2):first-child,
+  #bibipop-demo .reading-pager .reading-after:nth-child(2):last-child{grid-column:1/-1}
+  #bibipop-demo .reading-pager button span{font-size:12px}
+  #bibipop-demo .detail .subscription-kit-view .subscription-item>span{font-size:11px;line-height:1.15}
+}
+@media (min-width:801px) {
+  #bibipop-demo>footer .status{font-size:13px}
+  #bibipop-demo>footer .start{min-height:44px;padding-inline:20px;font-size:14px}
+}
+
+/* Keep both outer labels inside the illustrated map on narrow screens. */
+@media (max-width:800px){
+  #bibipop-demo .detail .village-explorer .layer-gummy .booth-label{
+    left:auto;right:max(50%,70px);transform:translate(50%,-50%);
+  }
+}
+@media (max-width:600px){
+  #bibipop-demo .detail .village-explorer .booth-label{font-size:11px;padding:6px 7px}
+  #bibipop-demo .detail .village-explorer .layer-charm .booth-label{left:max(50%,56px)}
+  #bibipop-demo .detail .village-explorer .layer-gummy .booth-label{right:max(50%,54px)}
+}
+@media (max-width:360px){
+  #bibipop-demo .detail .village-explorer .booth-label::before{display:none}
+  #bibipop-demo .detail .village-explorer .layer-charm .booth-label{left:50px}
+}
+
+@media (max-width:380px){
+  #bibipop-demo .detail .village-explorer .layer-hall .booth-label{left:62%}
+  #bibipop-demo .detail .village-explorer .layer-gummy .booth-label{top:6px}
+}
