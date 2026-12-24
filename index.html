@@ -149,7 +149,7 @@
 <style id="bp-subscription-deck-review">#bibipop-demo .subscription-rationale-title{margin:28px 0 16px;font-size:22px}#bibipop-demo .subscription-context .village-card-grid{margin-bottom:22px}#bibipop-demo .subscription-context li{margin:0 0 10px;line-height:1.65}#bibipop-demo .subscription-cost-overview{margin:26px 0 32px}#bibipop-demo .subscription-cost-overview .village-card-grid.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#bibipop-demo .subscription-cost-overview h4{margin-bottom:16px}#bibipop-demo .subscription-deck-note{max-width:76ch;line-height:1.65;font-size:14px;margin:18px 0}#bibipop-demo .subscription-info-panel>.mc-subhead{margin:28px 0 16px}@media(max-width:850px){#bibipop-demo .subscription-cost-overview .village-card-grid.three{grid-template-columns:1fr}}</style>
 <style id="bibipop-coral-kit-style">
  #bibipop-demo .subscription-coral-design[hidden],#bibipop-demo .coral-kit-view [hidden]{display:none!important}
- #bibipop-demo .coral-kit-view .coherent-closed-box{transform:translateY(9%) scale(.76);filter:url(#coral-closed-color)}
+ #bibipop-demo .coral-kit-view .coherent-closed-box{transform:translateY(9%) scale(.76)}
  #bibipop-demo .coral-kit-view .coral-top-down{
   position:absolute;top:11%;left:0;width:26%;height:43%;margin:0;z-index:5;
   display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
@@ -1792,16 +1792,15 @@ village:{title:'Four Stamps. One Village.',kicker:'05 / THE LAUNCH CAMPAIGN',nam
 journey:{title:'How Our Ideas Changed',kicker:'06 / OUR JOURNEY',name:'Our Journey',color:'#d9d0e8',lead:'Three decisions shaped our proposal, from a partnership we put on hold to a box the team could pack in-house.',pieces:[['INVESTIGATE','Ask & understand','Client constraints, parent research and competitor analysis.'],['DEVELOP','Prototype & challenge','Explore the subscription experience and launch concept.'],['REFINE','Choose & explain','Connect each final recommendation to its rationale.']],tabs:[['Research','The team used parent survey responses, competitor research and client constraints to guide the launch and subscription recommendations.'],['Design rationale','Compact modular booths make the Village practical to stage. A personalised bibipop! bottle connects the launch experience with the daily routine.'],['Next steps','Family testing, recurring activity costing, subscription retention tracking and bottle suitability checks.']]}
 };
 const feature=detail.querySelector('.feature-view');
-const assets={"bottle":"assets/web/space-bottle-700.webp?v=78029f8f","box":"assets/web/space-kit-850.webp","mall":"assets/village-mall-setting-2026.png","village":"assets/village-overview-2026.png","base":"assets/81c65f9f609313b68f84.png","entrance":"assets/818c428526541b8b8e2c.png","square":"assets/village-square-2026.png","hall":"assets/village-hall-2026.png","charm":"assets/village-charm-2026.png","gummy":"assets/village-gummy-2026.png","booklet":"assets/web/space-book-760.webp","closedBox":"assets/38b7c547db28322b1d25.png","concept":"assets/village-concept-immersive-2026.png"};
+const assets={"bottle":"assets/web/space-bottle-700.webp?v=78029f8f","box":"assets/web/space-kit-850.webp?v=465514bc","mall":"assets/village-mall-setting-2026.png","village":"assets/village-overview-2026.png","base":"assets/81c65f9f609313b68f84.png","entrance":"assets/818c428526541b8b8e2c.png","square":"assets/village-square-2026.png","hall":"assets/village-hall-2026.png","charm":"assets/village-charm-2026.png","gummy":"assets/village-gummy-2026.png","booklet":"assets/web/space-book-760.webp","concept":"assets/village-concept-immersive-2026.png"};
 const modelHTML=`<span class="village-base"></span><span class="village-shadow"></span><img class="village-art" data-map-src="assets/web/village-640.webp" decoding="async" alt="3D bibipop! Village with its four stations">`;
 const kitHTML=closedBoxMarkup();
- const finalisedBoxArt="assets/subscription-finalised.png?v=d6ddbb72";
 const villageObject=root.querySelector('[data-key="village"]');
 const subscriptionObject=root.querySelector('[data-key="subscription"]');
 villageObject.classList.add('depth-object');subscriptionObject.classList.add('depth-object');
 villageObject.querySelector('.art').innerHTML=modelHTML+'<span class="depth-tag">EXPLORE THE VILLAGE</span>';
-const overviewBoxArt="assets/web/kit-440.webp?v=59a002cf";
-subscriptionObject.querySelector('.art').innerHTML=`<span class="closed-kit-photo"><img data-map-src="${overviewBoxArt}" data-map-set="assets/web/kit-440.webp?v=59a002cf 440w, assets/web/kit-980.webp?v=b6b725a9 980w" sizes="(max-width:700px) 44vw, 28vw" alt="Open bibipop! subscription box with a coral bottle, gummy refill and Kitchen Explorer activity booklet" decoding="async"></span><span class="depth-tag">BOX + SQUISHY BOTTLE</span>`;
+const overviewBoxArt="assets/web/kit-440.webp?v=90824787";
+subscriptionObject.querySelector('.art').innerHTML=`<span class="closed-kit-photo"><img data-map-src="${overviewBoxArt}" data-map-set="assets/web/kit-440.webp?v=90824787 440w, assets/web/kit-980.webp?v=d8764ff9 980w" sizes="(max-width:700px) 44vw, 28vw" alt="Open bibipop! subscription box with a coral bottle, gummy refill and Kitchen Explorer activity booklet" decoding="async"></span><span class="depth-tag">BOX + SQUISHY BOTTLE</span>`;
 function loadOverviewArt(){
  for(const image of world.querySelectorAll('[data-map-src]')){
   if(image.dataset.mapSet)image.srcset=image.dataset.mapSet;
@@ -2550,7 +2549,7 @@ function preferStillPreview() {
 }
 
 let disposeSubscription=()=>{};
-function closedBoxMarkup(){return `<span class="closed-kit-photo"><img src="assets/web/space-closed.webp" decoding="async" alt="Closed bibipop! space-themed subscription box"></span>`;}
+function closedBoxMarkup(){return `<span class="closed-kit-photo"><img src="assets/web/space-closed.webp?v=04dd6f13" decoding="async" alt="Closed bibipop! space-themed subscription box"></span>`;}
 const subscriptionActivities=[{"id":"charms","title":"Squishy Bottle Keychain","category":"Discover & Collect","low":1,"high":1.5,"description":"A tactile companion for the daily gummy routine, with keychain attachments for backpacks and collecting.","includes":["Squishy bottle concept","Keychain attachments","Collectible accessories"],"image":"assets/848588d8242bc3c7cc46.png?v=d629ef20","themeImage":"assets/monthly-theme-charms.webp","costNote":"The deck labels this allowance “Squishy bottle keychain”. Confirm the exact supplied components with the supplier; it is not a separate quote for blind-box charms."},{"id":"crossword","title":"Crossword Puzzles","category":"Puzzles","low":0.2,"high":0.4,"description":"Read the clues and fill in the missing words together.","includes":["Printed crossword activity","Folded activity journal"],"image":"assets/9b226df592432107cd07.png","themeImage":"assets/monthly-bibi-garden-crossword.webp","themeAlt":"Bibi’s Garden Crossword worksheet with four clues"},{"id":"differences","title":"Find the Differences","category":"Puzzles","low":0.2,"high":0.4,"description":"Compare two illustrations and spot the five differences.","includes":["Paired picture scenes","Activity sheet or journal"],"image":"assets/843acf0df1d890220203.png","themeImage":"assets/monthly-theme-differences.webp"},{"id":"sudoku","title":"Sudoku","category":"Puzzles","low":0.2,"high":0.4,"description":"Use the numbers 1–4 to solve a child-friendly four-by-four puzzle together.","includes":["Sudoku activity sheet","Puzzle journal"],"image":"assets/0e4ea7d890d5859bb8a2.png","themeImage":"assets/monthly-theme-sudoku.webp"},{"id":"snacks","title":"Brand Collaborations · Snack Samples","category":"Discover & Collect","low":0.3,"high":0.5,"description":"Introduce healthy snack samples through collaborations with complementary brands.","includes":["Partner snack sample","Brand collaboration"],"image":"assets/9907de4a84f5b59d25da.png","themeImage":"assets/monthly-theme-snacks.webp"},{"id":"puzzles","title":"Puzzle Sets","category":"Puzzles","low":1.5,"high":2,"description":"Add a hands-on puzzle to the monthly family activity rotation.","includes":["Puzzle set","Reference image or activity card"],"image":"assets/e30c77051ae9075bcca7.png","themeImage":"assets/monthly-bibi-garden-puzzle.webp","themeAlt":"Bibi’s Garden jigsaw, packaging and reference card"},{"id":"garden","title":"Grow a Mini Garden","category":"Make & Create","low":1.8,"high":3.5,"description":"Plant basil seeds, water them and record the plant as it grows.","includes":["Basil seed packet","Planting instruction card","Growth diary","Wooden plant marker"],"image":"assets/3eda825a35d66ec26ff5.png","themeImage":"assets/monthly-theme-garden.webp"},{"id":"kitchen","title":"Activity Book · Kitchen Explorer","category":"Discover & Collect","low":0.8,"high":1.5,"description":"Find everyday kitchen items and match each discovery to a sticker in the passport.","includes":["Kitchen Explorer booklet","Kitchen-item sticker sheet"],"image":"assets/17cfff14b0384f37d848.png","themeImage":"assets/monthly-theme-kitchen.webp"},{"id":"world","title":"My World Passport","category":"Discover & Collect","low":1,"high":2,"description":"Explore countries through a little passport and collect travel stickers.","includes":["World passport booklet","Country sticker sheet"],"image":"assets/1335f0b19ef1bc66b595.png","themeImage":"assets/monthly-theme-world.webp"},{"id":"stencil","title":"Drawing Activity · Stencils","category":"Make & Create","low":0.6,"high":1.2,"description":"Trace simple shapes and arrange them to make a picture.","includes":["Shape stencil","Tracing card","Pencil"],"image":"assets/c7dcdcf44a0fcbe70a24.png","themeImage":"assets/monthly-bibi-garden-stencil.webp","themeAlt":"Mint garden stencil and matching Trace with Bibi card"},{"id":"colour","title":"Colour & Connect","category":"Make & Create","low":0.7,"high":1.3,"description":"Colour Bibi and playful scenes, and explore colours together.","includes":["Illustrated colouring sheets","Activity sleeve","Crayons"],"image":"assets/032c15b45688d3f18679.png","themeImage":"assets/monthly-theme-colour.webp"},{"id":"paint","title":"Painting","category":"Make & Create","low":1.2,"high":2.2,"description":"Add water to the paint palette and bring Bibi illustrations to life.","includes":["Bibi illustration cards","Four-colour paint palette","Paintbrush"],"image":"assets/4eb813d03340c0a09629.png","themeImage":"assets/monthly-theme-paint.webp"}];
 
 function subscriptionHeading(kicker,title,description){return '<div class="village-page-heading"><span class="eyebrow">'+kicker+'</span><h3 tabindex="-1">'+title+'</h3><p>'+description+'</p></div>';}
@@ -2683,7 +2682,7 @@ function renderSubscriptionInformation(view,onNavigate=()=>{},activityId=null){
 }
 
 /* CORAL KIT START */
-const coralKitImages={"open":"assets/web/kit-980.webp?v=b6b725a9","topDown":"assets/web/overhead-560.webp?v=2ff79978","closed":"assets/web/closed-600.webp","bottle":"assets/coral-kit-bottle.webp?v=e746ae40","booklet":"assets/coral-kit-booklet.webp","pouch":"assets/coral-kit-pouch.webp"};
+const coralKitImages={"open":"assets/web/kit-980.webp?v=d8764ff9","topDown":"assets/web/overhead-560.webp?v=c66b64c9","closed":"assets/web/closed-600.webp?v=0f025b14","bottle":"assets/coral-kit-bottle.webp?v=e746ae40","booklet":"assets/coral-kit-booklet.webp","pouch":"assets/coral-kit-pouch.webp"};
 function renderCoralKit(pickSection) {
   const items = [
     { key:'box', title:'The Subscription Box', image:coralKitImages.open,
@@ -2740,14 +2739,14 @@ function renderCoralKit(pickSection) {
         <div class="subscription-camera">
           <figure class="coral-top-down" hidden>
             <div class="subscription-alternate-media">
-              <img src="${coralKitImages.topDown}" data-full-src="assets/coral-kit-top-down.svg?v=42e4abed" alt="Overhead view of the open subscription box with its refill pouch, squishy bottle, charms and Kitchen Explorer activity" width="560" height="572" loading="lazy" decoding="async">
+              <img src="${coralKitImages.topDown}" data-full-src="assets/web/overhead-1440.webp?v=2d0b2be4" alt="Overhead view of the open subscription box with its refill pouch, squishy bottle, charms and Kitchen Explorer activity" width="560" height="572" loading="lazy" decoding="async">
             </div>
             <figcaption>Top-Down View</figcaption>
           </figure>
           <button type="button" class="subscription-package cursor-interaction" aria-label="Open the subscription box" aria-expanded="false">
             <span class="coherent-box-frame">
-              <img class="coherent-open-box" loading="lazy" decoding="async" src="${items[0].image}" alt="Open bibipop! subscription box with a coral bottle, gummy refill and Kitchen Explorer activity booklet">
-              <img class="coherent-closed-box" loading="lazy" sizes="(max-width:700px) 78vw, 560px" srcset="assets/web/closed-600.webp 600w, assets/web/closed-1150.webp 1150w" src="${coralKitImages.closed}" alt="Closed bibipop! subscription box">
+              <img class="coherent-open-box" loading="lazy" decoding="async" srcset="assets/web/kit-440.webp?v=90824787 440w, assets/web/kit-980.webp?v=d8764ff9 980w" sizes="(max-width:700px) 55vw, (max-width:1080px) 64vw, 800px" src="${items[0].image}" alt="Open bibipop! subscription box with a coral bottle, gummy refill and Kitchen Explorer activity booklet">
+              <img class="coherent-closed-box" loading="lazy" sizes="(max-width:700px) 78vw, 560px" srcset="assets/web/closed-600.webp?v=0f025b14 600w, assets/web/closed-1150.webp?v=6c031ddb 1150w" src="${coralKitImages.closed}" alt="Closed bibipop! subscription box">
             </span>
             <span class="package-action">Click to Open ↗</span>
           </button>
@@ -2771,23 +2770,7 @@ function renderCoralKit(pickSection) {
           </div>
         </div>
       </section>
-    </div>
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="coral-closed-color" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <!-- Match the illuminated coral stock to #EE6A55 while retaining the photo's local shading. -->
-          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 -10 0 0 -3.7" result="coral" />
-          <feComponentTransfer in="SourceGraphic" result="graded">
-            <feFuncR type="linear" slope="1" intercept="0.03137255" />
-            <feFuncG type="linear" slope="1" intercept="0.00784314" />
-            <feFuncB type="linear" slope="1" intercept="0.01568627" />
-          </feComponentTransfer>
-          <feComposite in="graded" in2="coral" operator="in" result="stock" />
-          <feComposite in="SourceGraphic" in2="coral" operator="out" result="art" />
-          <feComposite in="stock" in2="art" operator="arithmetic" k2="1" k3="1" />
-        </filter>
-      </defs>
-    </svg>`;
+    </div>`;
   const scene = section.querySelector('.subscription-scene');
   const camera = section.querySelector('.subscription-camera');
   const topDown = section.querySelector('.coral-top-down');
@@ -3033,7 +3016,7 @@ function renderSubscriptionFeature(initialView=0){
  const scene=document.createElement('div');scene.className='subscription-scene';
  const camera=document.createElement('div');camera.className='subscription-camera';scene.append(camera);kitView.append(scene);
  const packageButton=document.createElement('button');packageButton.type='button';packageButton.className='subscription-package cursor-interaction';packageButton.setAttribute('aria-label','Open the bibipop! subscription box');packageButton.setAttribute('aria-expanded','false');
- packageButton.innerHTML=`<span class="coherent-box-frame"><img class="coherent-open-box" loading="lazy" decoding="async" src="${assets.box}" alt="Open bibipop! box with its printed inner lid, refill and booklet"><img class="coherent-closed-box" loading="lazy" src="assets/web/space-closed.webp" decoding="async" alt="Closed bibipop! subscription box"></span><span class="package-action">Click to open ↗</span>`;camera.append(packageButton);
+ packageButton.innerHTML=`<span class="coherent-box-frame"><img class="coherent-open-box" loading="lazy" decoding="async" src="${assets.box}" alt="Open bibipop! box with its printed inner lid, refill and booklet"><img class="coherent-closed-box" loading="lazy" src="assets/web/space-closed.webp?v=04dd6f13" decoding="async" alt="Closed bibipop! subscription box"></span><span class="package-action">Click to open ↗</span>`;camera.append(packageButton);
  const items=[
   {key:'box',title:'The Space-Themed Box',image:assets.box,description:'A design for a space-themed month, with a night-sky print and an illustrated solar system inside the lid.'},
   {key:'bottle',title:'The Space-Themed Bottle',image:assets.bottle,description:'The alternative bottle has a navy galaxy print and space-themed charms.'},
@@ -4477,6 +4460,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #bibipop-demo .bp-wide-table thead th:first-child,
  #bibipop-demo .bp-wide-table tbody tr:nth-child(even)>th:first-child { background: var(--bibipop-mint); }
  #bibipop-demo .bp-wide-table tbody tr.bp-total-row>th:first-child { background: var(--bibipop-butter); }
+}
+/* Keep the rendered mailers clear of their individual components. */
+#bibipop-demo .subscription-kit-view .subscription-item img {
+ position:absolute; top:0; left:0; height:calc(100% - 39px);
+}
+@media (min-width:761px) {
+ #bibipop-demo .subscription-kit-view .opening .subscription-package {
+  left:25%; width:56%; height:auto; aspect-ratio: .85;
+  max-height:96%; top:48%; transform:translateY(-50%)!important;
+ }
+ #bibipop-demo .subscription-kit-view .opening .coherent-box-frame {inset:0 0 32px}
+ #bibipop-demo .subscription-kit-view .subscription-booklet,
+ #bibipop-demo .coral-kit-view .coral-top-down {left:0;width:24%}
+ #bibipop-demo .subscription-space-design .subscription-booklet {top:30%;height:37%}
+ #bibipop-demo .subscription-kit-view .subscription-item>span {
+  width:max-content;max-width:100%;white-space:normal;
+ }
+}
+@media (min-width:701px) and (max-width:760px) {
+ #bibipop-demo .subscription-kit-view:not(:has(.subscription-inspect.is-visible)) {height:550px}
+ #bibipop-demo .subscription-kit-view .subscription-package {height:66%}
+ #bibipop-demo .subscription-kit-view .coherent-box-frame {inset:0 0 36px}
+}
+@media (max-width:760px) {
+ #bibipop-demo .subscription-space-design .coherent-closed-box {transform:scale(.87);transform-origin:center}
+ #bibipop-demo .subscription-kit-view .subscription-item:not([hidden]) img {height:calc(100% - 39px);top:3px}
+ #bibipop-demo .subscription-kit-view .opening .coral-top-down .subscription-alternate-media {
+  max-height:calc(100% - 20px);
+ }
 }
 </style>
 <style id="bp-pricing-projections">
