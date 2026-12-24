@@ -10,7 +10,7 @@ const host=document.querySelector('#view'),error=document.querySelector('#error'
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;host.append(renderer.domElement);
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,2.7,8.6);camera.lookAt(0,1.85,0);
- scene.add(new THREE.HemisphereLight(0xffffff,0x9b83b5,2.3));const key=new THREE.DirectionalLight(0xfff0df,3.0);key.position.set(-3,6,5);scene.add(key);const fill=new THREE.DirectionalLight(0xc8ddff,1.8);fill.position.set(4,3,-3);scene.add(fill);
+
  const root=new THREE.Group();scene.add(root);
  const manager = new THREE.LoadingManager();
 texturesReady = new Promise((resolve,reject) => {
@@ -31,8 +31,9 @@ texturesReady.catch(() => {});
   if(m.morphPosition){g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,1.47,0),2.1);softMeshes.push({mesh,restPosition:new Float32Array(m.position),restNormal:new Float32Array(m.normal),delta:new Float32Array(m.morphPosition),normalDelta:new Float32Array(m.morphNormal),desired:new Float32Array(m.morphPosition),desiredNormal:new Float32Array(m.morphNormal)});}
   if(m.name==='Rounded squishy bottle')bottle=mesh;
  });
+ const studio=globalWindow.bibipopBottleStudio(THREE,renderer,scene,root,true);
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),spring=new BibipopSqueeze.Spring(),raycaster=new THREE.Raycaster();
- let defaultZoom=8.6,bottleTarget=new THREE.Vector3(0,1.85,0);const bottleDirection=new THREE.Vector3(0,.10,1).normalize();
+ let defaultZoom=8.6,bottleTarget=new THREE.Vector3(0,1.85,0);const bottleDirection=new THREE.Vector3(0,.135,1).normalize();
   let angle=0,tilt=0,zoom=8.6,spinning=false,frame=0,last=0,pinch=0,holdTimer=0,pulseTimer=0,squeezePointer=null,shapeMoving=false,lastAmount=0;
  const pointers=new Map(),held=new Set(),button=document.querySelector('#squeeze'),spin=document.querySelector('#spin');
  function render(){renderer.render(scene,camera);}
@@ -53,14 +54,14 @@ texturesReady.catch(() => {});
   }shapeMoving=true;
  }
  function facingContact(){root.updateMatrixWorld(true);const p=root.worldToLocal(camera.position.clone());return {angle:Math.atan2(p.x,p.z),height:1.43};}
- function update(t){frame=0;const dt=last?Math.min((t-last)/1000,.04):.016;last=t;if(spinning)angle+=dt*.36;root.rotation.set(tilt,angle,0);const amount=spring.step(dt,reduced.matches);applyShape(amount,dt);render();if(spinning||spring.moving||shapeMoving)wake();else last=0;}
+ function update(t){frame=0;const dt=last?Math.min((t-last)/1000,.04):.016;last=t;if(spinning)angle+=dt*.36;studio.pose(tilt,angle);const amount=spring.step(dt,reduced.matches);applyShape(amount,dt);const swinging=studio.settle(angle,dt,reduced.matches);render();if(spinning||spring.moving||shapeMoving||swinging)wake();else last=0;}
  function press(source,contact){clearTimeout(pulseTimer);held.delete('pulse');if(!held.size)setContact(contact||facingContact());spinning=false;spin.setAttribute('aria-pressed','false');spin.textContent='Auto rotate';held.add(source);spring.target=1;button.setAttribute('aria-pressed','true');button.textContent='Squish…';wake();}
  function release(source){held.delete(source);spring.target=held.size?1:0;button.setAttribute('aria-pressed',String(!!held.size));if(!held.size)button.textContent='Hold to squeeze';wake();}
  function pulse(contact){press('pulse',contact);pulseTimer=setTimeout(()=>release('pulse'),380);}
  function cancelHold(){clearTimeout(holdTimer);holdTimer=0;if(squeezePointer!==null){release('bottle');squeezePointer=null;}}
  function releaseAll(){cancelHold();clearTimeout(pulseTimer);held.clear();spring.target=0;button.setAttribute('aria-pressed','false');button.textContent='Hold to squeeze';pointers.clear();wake();}
- function hitBody(e){const r=host.getBoundingClientRect();root.updateMatrixWorld(true);camera.updateMatrixWorld(true);raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const hit=raycaster.intersectObjects(root.children,false)[0];if(!hit||(hit.object!==bottle&&hit.object.userData.part!=='print'))return null;const p=root.worldToLocal(hit.point.clone());return {angle:Math.atan2(p.x,p.z),height:p.y};}
- function resize(){const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();const fit=globalWindow.fitBibipopModel(camera,root,bottleDirection);bottleTarget=fit.target;defaultZoom=fit.distance;zoom=defaultZoom;render();}window.addEventListener('resize',resize);resize();
+ function hitBody(e){const r=host.getBoundingClientRect();root.updateMatrixWorld(true);camera.updateMatrixWorld(true);raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const hit=raycaster.intersectObjects(root.children,true)[0];if(!hit||(hit.object!==bottle&&hit.object.userData.part!=='print'))return null;const p=root.worldToLocal(hit.point.clone());return {angle:Math.atan2(p.x,p.z),height:p.y};}
+ function resize(){const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();studio.pose(0,0);const fit=globalWindow.fitBibipopModel(camera,root,bottleDirection,.915);studio.pose(tilt,angle);bottleTarget=fit.target;defaultZoom=fit.distance;zoom=defaultZoom;render();}const bounds=new ResizeObserver(resize);bounds.observe(host);resize();
  host.addEventListener('pointerdown',e=>{
   if(e.button!==0)return;host.setPointerCapture(e.pointerId);const entry={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,drag:false,onBottle:hitBody(e)};pointers.set(e.pointerId,entry);
   if(pointers.size===2){cancelHold();pointers.forEach(p=>p.drag=true);const a=[...pointers.values()];pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}
@@ -87,11 +88,11 @@ texturesReady.catch(() => {});
  host.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')angle-=.15;if(e.key==='ArrowRight')angle+=.15;if(e.key==='ArrowUp')tilt=Math.max(-.55,tilt-.1);if(e.key==='ArrowDown')tilt=Math.min(.55,tilt+.1);wake();}});
  document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{angle=Number(b.dataset.angle);tilt=0;wake();});
  spin.onclick=()=>{spinning=!spinning;spin.setAttribute('aria-pressed',String(spinning));spin.textContent=spinning?'Stop rotating':'Auto rotate';wake();};
- document.querySelector('#reset').onclick=()=>{releaseAll();spring.reset();angle=0;tilt=0;spinning=false;spin.textContent='Auto rotate';spin.setAttribute('aria-pressed','false');setZoom(defaultZoom);wake();};
+ document.querySelector('#reset').onclick=()=>{releaseAll();spring.reset();studio.settle(0,0,true);angle=0;tilt=0;spinning=false;spin.textContent='Auto rotate';spin.setAttribute('aria-pressed','false');setZoom(defaultZoom);wake();};
  window.addEventListener('blur',releaseAll);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseAll();cancelAnimationFrame(frame);frame=0;last=0;}else wake();});
  ready=true;
- dispose=()=>{releaseAll();cancelAnimationFrame(frame);clearTimeout(holdTimer);clearTimeout(pulseTimer);listeners.forEach(([target,type,fn,opts])=>target.removeEventListener(type,fn,opts));root.children.forEach(m=>m.geometry?.dispose());materials.forEach(m=>m.dispose());tex.forEach(t=>t.dispose());renderer.dispose();container.replaceChildren();};
+ dispose=()=>{bounds.disconnect();releaseAll();cancelAnimationFrame(frame);clearTimeout(holdTimer);clearTimeout(pulseTimer);listeners.forEach(([target,type,fn,opts])=>target.removeEventListener(type,fn,opts));studio.dispose();root.traverse(m=>{m.geometry?.dispose();m.material?.dispose();});tex.forEach(t=>t.dispose());renderer.dispose();container.replaceChildren();};
  wake();
 }catch(e){error.hidden=false;error.textContent='The interactive bottle could not start. Please try loading it again.';console.error(e);}
 

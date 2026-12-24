@@ -133,60 +133,7 @@ function releaseScene(scene, renderer){
 }
 
 </script>
-<script>(function(scope){
- 'use strict';
- function deform(x,y,z,amount=1,contact){
-  const t=Math.max(0,Math.min(1,(y-.20)/2.45));
-  const weight=Math.sin(Math.PI*t)**2;
-  const phi=Math.atan2(x,z),axis=contact?.angle??.12;
-  const centre=Math.max(.25,Math.min(2.62,contact?.height??1.43));
-  const frontAngle=Math.atan2(Math.sin(phi-axis),Math.cos(phi-axis));
-  const rearAngle=Math.atan2(Math.sin(phi-axis-Math.PI),Math.cos(phi-axis-Math.PI));
-  const thumb=Math.exp(-.5*((frontAngle/.43)**2+((y-centre)/.30)**2));
-  const fingers=Math.exp(-.5*((rearAngle/.70)**2+((y-centre-.02)/.49)**2));
-  const patchRadius=Math.hypot(frontAngle/.43,(y-centre)/.30);
-  const rim=.014*Math.exp(-(((patchRadius-1.55)/.55)**2));
-  const pressure=(.27*thumb-.055*fingers)*weight*amount;
-  const sideBulge=.012*weight*amount*Math.sin(phi-axis)**2;
-  const tangent=x*Math.cos(axis)-z*Math.sin(axis);
-  return [x+Math.cos(axis)*tangent*sideBulge+Math.sin(phi)*rim*weight*amount-Math.sin(axis)*pressure,
-   y,
-   z-Math.sin(axis)*tangent*sideBulge+Math.cos(phi)*rim*weight*amount-Math.cos(axis)*pressure];
- }
- function weldSeamNormals(normals,columns=97){
-  const rows=normals.length/3/columns;if(!Number.isInteger(rows))return;
-  for(let row=0;row<rows;row++){const a=row*3,b=((columns-1)*rows+row)*3;const x=normals[a]+normals[b],y=normals[a+1]+normals[b+1],z=normals[a+2]+normals[b+2],length=Math.hypot(x,y,z)||1;for(const i of [a,b]){normals[i]=x/length;normals[i+1]=y/length;normals[i+2]=z/length;}}
- }
- class Spring{
-  constructor(){this.value=0;this.velocity=0;this.target=0;}
-  step(dt,reduced=false){
-   dt=Math.min(.05,Math.max(0,dt));
-   if(reduced){this.value+=(this.target-this.value)*(1-Math.exp(-dt*22));this.velocity=0;}
-   else{const steps=Math.max(1,Math.ceil(dt/.008)),h=dt/steps;for(let i=0;i<steps;i++){this.velocity+=(180*(this.target-this.value)-19*this.velocity)*h;this.value+=this.velocity*h;}}
-   this.value=Math.max(-.065,Math.min(1.065,this.value));
-   if(Math.abs(this.target-this.value)<.0002&&Math.abs(this.velocity)<.002){this.value=this.target;this.velocity=0;}
-   return this.value;
-  }
-  get moving(){return Math.abs(this.target-this.value)>.0001||Math.abs(this.velocity)>.001;}
-  reset(){this.value=this.velocity=this.target=0;}
- }
- const api={deform,Spring,weldSeamNormals};if(typeof module!=='undefined'&&module.exports)module.exports=api;else scope.BibipopSqueeze=api;
-})(typeof globalThis!=='undefined'?globalThis:this);
-
-
-window.fitBibipopModel=function(camera,root,direction,fill=.88){
- const box=new THREE.Box3().setFromObject(root),target=box.getCenter(new THREE.Vector3());
- const ray=direction.clone().normalize();camera.position.copy(target).add(ray);camera.lookAt(target);camera.updateMatrixWorld(true);
- const inverse=camera.quaternion.clone().invert(),vertical=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),horizontal=vertical*camera.aspect;
- let distance=0;
- for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){
-  const corner=new THREE.Vector3(x,y,z).sub(target).applyQuaternion(inverse);
-  distance=Math.max(distance,corner.z+Math.abs(corner.x)/(horizontal*fill),corner.z+Math.abs(corner.y)/(vertical*fill));
- }
- distance=Math.max(distance,camera.near*4);camera.position.copy(target).addScaledVector(ray,distance);camera.lookAt(target);
- return {target,distance};
-};
-</script>
+<script src="bibipop-3d-shared.js"></script>
 <script>
   const bibipopCoral = '#EE6A55';
 const bibipopKitAssets = {
@@ -231,8 +178,9 @@ const bibipopKitAssets = {
     blush: 0xf4a797, shine: 0xffd3ad,
   };
   const soft = new Map();
-  const metal = new T.MeshStandardMaterial({name: 'Polished silver', color: 0xdadbd7, metalness: .75, roughness: .24});
+  const silver = new T.MeshStandardMaterial({name: 'Polished silver', color: 0xdadbd7, metalness: .75, roughness: .24});
 
+  let metal;
   function surface(color) {
     if (!soft.has(color)) soft.set(color, new T.MeshStandardMaterial({name: color, color: palette[color], roughness: .43}));
     return soft.get(color);
@@ -370,7 +318,7 @@ const bibipopKitAssets = {
       ['C',-.025,.218,.106,.349,.227,.377],['C',.288,.391,.322,.416,.280,.453],
     ]);
     mesh(group,'Rounded buttery crescent',beveled(moon,.052,.062,.118),'cream');
-    const front = .166;
+    const front = .174;
     stroke(group,'Left sleepy eyelid','green',[[-.454,.001,front],[-.425,-.032,front],[-.395,-.020,front]],.012);
     stroke(group,'Right sleepy eyelid','green',[[-.321,.029,front],[-.288,-.001,front],[-.257,.016,front]],.012);
     stroke(group,'Tiny smile','green',[[-.380,-.089,front],[-.354,-.105,front],[-.329,-.083,front]],.010);
@@ -398,7 +346,12 @@ const bibipopKitAssets = {
     return group;
   }
 
-  scope.makeBibipopCharms = () => [makeBibi(), makeMoon()];
+  scope.makeBibipopCharms = () => {
+    // Separate the packed and interactive material lifetimes.
+    soft.clear();
+    metal=silver.clone();
+    return [makeBibi(),makeMoon()];
+  };
 })(globalThis);
 </script>
 <script>(function(globalWindow,globalDocument){
@@ -414,7 +367,7 @@ try{
  const renderer=packedOnly ? null : kitRenderer();
  if(renderer){renderer.setPixelRatio(kitPixelRatio());renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;host.append(renderer.domElement);}
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,2.7,8.6);camera.lookAt(0,1.85,0);
- scene.add(new THREE.HemisphereLight(0xffffff,0xcdbbb0,1.85));const key=new THREE.DirectionalLight(0xfff3e6,2.15);key.position.set(-3,6,5);scene.add(key);const fill=new THREE.DirectionalLight(0xdce6f4,1.05);fill.position.set(4,3,-3);scene.add(fill);
+
  const root=new THREE.Group();scene.add(root);
  const manager = new THREE.LoadingManager();
 texturesReady = new Promise((resolve,reject) => {
@@ -424,7 +377,7 @@ texturesReady = new Promise((resolve,reject) => {
 texturesReady.catch(() => {});
   const tex=data.images.map((url,i)=>{const t=new THREE.TextureLoader(manager).load(url==='COMPOSED_WRAP'?globalWindow.bibipopPreviewWrap:url,packedOnly?undefined:render);if(i<3)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;if(i===3)t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer?.capabilities.getMaxAnisotropy() ?? 4);return t;});
  const materials=data.materials.map(m=>{
-  const options={color:m.color,roughness:m.roughness,metalness:m.metalness,map:m.map===undefined?null:tex[m.map]};
+  const options={color:m.color,roughness:m.roughness,metalness:m.metalness,map:m.map===undefined?null:tex[m.map]??null};
   if(m.normalMap!==undefined)return new THREE.MeshPhysicalMaterial({...options,normalMap:tex[m.normalMap],normalScale:new THREE.Vector2(m.normalScale,m.normalScale),clearcoat:0,sheen:.12,sheenColor:new THREE.Color(0x9aa9d2),sheenRoughness:1});
   return new THREE.MeshStandardMaterial(options);
  });
@@ -443,8 +396,9 @@ texturesReady.catch(() => {});
  if(packedOnly)return { ready:true, texturesReady, createPackedBottle:()=>buildModel(new THREE.Group(),false).root };
  const {softMeshes,bottle}=buildModel(root,true);
  createPackedBottle=()=>buildModel(new THREE.Group(),false).root;
+ const studio=globalWindow.bibipopBottleStudio(THREE,renderer,scene,root,false);
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),spring=new BibipopSqueeze.Spring(),raycaster=new THREE.Raycaster();
- let defaultZoom=8.6,bottleTarget=new THREE.Vector3(0,1.85,0);const bottleDirection=new THREE.Vector3(0,.06,1).normalize();
+ let defaultZoom=8.6,bottleTarget=new THREE.Vector3(0,1.85,0);const bottleDirection=new THREE.Vector3(0,.135,1).normalize();
   let angle=0,tilt=0,zoom=8.6,spinning=false,frame=0,last=0,pinch=0,holdTimer=0,pulseTimer=0,squeezePointer=null,shapeMoving=false,lastAmount=0;
  const pointers=new Map(),held=new Set(),button=document.querySelector('#squeeze'),spin=document.querySelector('#spin');
  function render(){renderer.render(scene,camera);}
@@ -468,14 +422,14 @@ texturesReady.catch(() => {});
   }shapeMoving=true;
  }
  function facingContact(){root.updateMatrixWorld(true);const p=root.worldToLocal(camera.position.clone());return {angle:Math.atan2(p.x,p.z),height:1.43};}
- function update(t){frame=0;const dt=last?Math.min((t-last)/1000,.04):.016;last=t;if(spinning)angle+=dt*.36;root.rotation.set(tilt,angle,0);const amount=spring.step(dt,reduced.matches);applyShape(amount,dt);render();if(spinning||spring.moving||shapeMoving)wake();else last=0;}
+ function update(t){frame=0;const dt=last?Math.min((t-last)/1000,.04):.016;last=t;if(spinning)angle+=dt*.36;studio.pose(tilt,angle);const amount=spring.step(dt,reduced.matches);applyShape(amount,dt);const swinging=studio.settle(angle,dt,reduced.matches);render();if(spinning||spring.moving||shapeMoving||swinging)wake();else last=0;}
  function press(source,contact){clearTimeout(pulseTimer);held.delete('pulse');if(!held.size)setContact(contact||facingContact());spinning=false;spin.setAttribute('aria-pressed','false');spin.textContent='Auto rotate';held.add(source);spring.target=1;button.setAttribute('aria-pressed','true');button.textContent='Squish…';wake();}
  function release(source){held.delete(source);spring.target=held.size?1:0;button.setAttribute('aria-pressed',String(!!held.size));if(!held.size)button.textContent='Hold to squeeze';wake();}
  function pulse(contact){press('pulse',contact);pulseTimer=setTimeout(()=>release('pulse'),380);}
  function cancelHold(){clearTimeout(holdTimer);holdTimer=0;if(squeezePointer!==null){release('bottle');squeezePointer=null;}}
  function releaseAll(){cancelHold();clearTimeout(pulseTimer);held.clear();spring.target=0;button.setAttribute('aria-pressed','false');button.textContent='Hold to squeeze';pointers.clear();wake();}
- function hitBody(e){const r=host.getBoundingClientRect();root.updateMatrixWorld(true);camera.updateMatrixWorld(true);raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const hit=raycaster.intersectObjects(root.children,false)[0];if(!hit||(hit.object!==bottle&&hit.object.userData.part!=='print'))return null;const p=root.worldToLocal(hit.point.clone());return {angle:Math.atan2(p.x,p.z),height:p.y};}
- function resize(){const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();const fit=globalWindow.fitBibipopModel(camera,root,bottleDirection);bottleTarget=fit.target;defaultZoom=fit.distance;zoom=defaultZoom;render();}window.addEventListener('resize',resize);resize();
+ function hitBody(e){const r=host.getBoundingClientRect();root.updateMatrixWorld(true);camera.updateMatrixWorld(true);raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const hit=raycaster.intersectObjects(root.children,true)[0];if(!hit||(hit.object!==bottle&&hit.object.userData.part!=='print'))return null;const p=root.worldToLocal(hit.point.clone());return {angle:Math.atan2(p.x,p.z),height:p.y};}
+ function resize(){const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();studio.pose(0,0);const fit=globalWindow.fitBibipopModel(camera,root,bottleDirection,.915);studio.pose(tilt,angle);bottleTarget=fit.target;defaultZoom=fit.distance;zoom=defaultZoom;render();}const bounds=new ResizeObserver(resize);bounds.observe(host);resize();
  host.addEventListener('pointerdown',e=>{
   if(e.button!==0)return;host.setPointerCapture(e.pointerId);const entry={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,drag:false,onBottle:hitBody(e)};pointers.set(e.pointerId,entry);
   if(pointers.size===2){cancelHold();pointers.forEach(p=>p.drag=true);const a=[...pointers.values()];pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}
@@ -502,11 +456,11 @@ texturesReady.catch(() => {});
  host.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')angle-=.15;if(e.key==='ArrowRight')angle+=.15;if(e.key==='ArrowUp')tilt=Math.max(-.55,tilt-.1);if(e.key==='ArrowDown')tilt=Math.min(.55,tilt+.1);wake();}});
  document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{angle=Number(b.dataset.angle);tilt=0;wake();});
  spin.onclick=()=>{spinning=!spinning;spin.setAttribute('aria-pressed',String(spinning));spin.textContent=spinning?'Stop rotating':'Auto rotate';wake();};
- document.querySelector('#reset').onclick=()=>{releaseAll();spring.reset();angle=0;tilt=0;spinning=false;spin.textContent='Auto rotate';spin.setAttribute('aria-pressed','false');setZoom(defaultZoom);wake();};
+ document.querySelector('#reset').onclick=()=>{releaseAll();spring.reset();studio.settle(0,0,true);angle=0;tilt=0;spinning=false;spin.textContent='Auto rotate';spin.setAttribute('aria-pressed','false');setZoom(defaultZoom);wake();};
  window.addEventListener('blur',releaseAll);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseAll();cancelAnimationFrame(frame);frame=0;last=0;}else wake();});
  ready=true;
- dispose=()=>{visibility.disconnect();releaseAll();cancelAnimationFrame(frame);clearTimeout(holdTimer);clearTimeout(pulseTimer);listeners.forEach(([target,type,fn,opts])=>target.removeEventListener(type,fn,opts));releaseScene(scene,renderer);container.replaceChildren();};
+ dispose=()=>{bounds.disconnect();visibility.disconnect();releaseAll();cancelAnimationFrame(frame);clearTimeout(holdTimer);clearTimeout(pulseTimer);listeners.forEach(([target,type,fn,opts])=>target.removeEventListener(type,fn,opts));releaseScene(scene,renderer);container.replaceChildren();};
  wake();
 }catch(e){error.hidden=false;error.textContent='The interactive bottle could not start. Please try loading it again.';console.error(e);}
 
