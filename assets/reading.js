@@ -22,7 +22,7 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
     ['village', 0, 'Explore the Village', 'Follow a family through four stops with a Village Passport.'],
     ['village', 4, 'Flip the Passport', 'Take a look at the partnership we considered and why we put it on hold.'],
     ['journey', 0, 'Our Journey', 'How did we fit a whole village into a shopping mall?'],
-    ['journey', 1, 'The Village', 'See how we turned the first sketches into a box we could pack and ship.'],
+    ['journey', 1, 'The Village', 'How would Sisterhood pack 500 boxes in a month?'],
     ['journey', 2, 'The Subscription', 'One last note for the professor who made this project possible.'],
     ['journey', 3, 'Thank You!', 'Revisit any of the six chapters on the illustrated map.']
   ];
@@ -152,7 +152,27 @@ window.bibipopReading = function ({detail, feature, chapters, visit}) {
     if(!phone.matches && sheet.open)sheet.close();
     labelChapter();
   },{passive:true});
+  // A single short control replaces the long chapter indexes on small screens.
+  // Reuse the Pages dialog and its original section order, including grouped Village pages.
+  function updateSectionPicker(){
+    const key=detail.dataset.chapter;
+    if(key!=='marketing' && key!=='village')return;
+    const nav=feature.querySelector(key==='marketing'?'.mc-plan > .journey-jumps':'.village-navigation');
+    if(!nav||nav.previousElementSibling?.classList.contains('reading-picker'))return;
+    const pages=pageGroups().flatMap(group=>group.items);
+    const position=pages.findIndex(page=>page.value===Number(detail.dataset.uiView));
+    if(position<0)return;
+    const button=make('button','reading-picker');
+    button.dataset.preserveCase='';
+    button.setAttribute('aria-haspopup','dialog');
+    button.append(make('span','reading-position',(position+1)+' / '+pages.length),
+                  make('span','reading-current',pages[position].label));
+    button.setAttribute('aria-label',pages[position].label+', page '+(position+1)+' of '+pages.length+'. Choose another page');
+    button.onclick=()=>menu.click();
+    nav.before(button);
+  }
   function refresh(){
+    updateSectionPicker();
     detail.classList.remove('reading-up');
     last=scrollY;
     labelChapter();
