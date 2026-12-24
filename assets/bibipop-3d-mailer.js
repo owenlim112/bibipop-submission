@@ -2,7 +2,7 @@
 (function(scope){
 'use strict';
 scope.createBibipopMailer=function(renderer,scene,space,images){
-  const T=THREE, pi=Math.PI, W=4,D=space?2.9:2.6,H=space?.89:1,B=.038;
+  const T=THREE, pi=Math.PI, W=4,D=space?2.9:2.6,H=space?.89:1,B=.044;
   const compact=renderer.domElement.parentElement?.clientWidth<600 || navigator.deviceMemory<=4;
   const anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   const root=new T.Group(); scene.add(root);
@@ -20,19 +20,38 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
   function tex(g){
     const m=new T.CanvasTexture(g.canvas);m.anisotropy=anisotropy;m.colorSpace=T.SRGBColorSpace;return m;
   }
-  const grain=ctx(384,384),noise=grain.createImageData(384,384);
-  for(let j=0;j<noise.data.length;j+=4){
-    noise.data.fill(128+(rand()+rand()-1)*60,j,j+3);noise.data[j+3]=255;
+  // One seamless tile for both fibre colour and relief. Keep its physical
+  // size constant across the lid, long walls and narrow folds.
+  const size=512,grain=ctx(size,size),noise=grain.createImageData(size,size);
+  function pulp(n){
+    const grid=Float32Array.from({length:n*n},()=>rand()-.5);
+    return (x,y)=>{
+      const u=x*n/size,v=y*n/size,i=Math.floor(u),j=Math.floor(v);
+      const a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b);
+      const row=k=>grid[k*n+i]*(1-s)+grid[k*n+(i+1)%n]*s;
+      return row(j)*(1-t)+row((j+1)%n)*t;
+    };
+  }
+  const mottle=pulp(10),pulpClumps=pulp(47),fibre=pulp(140);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const i=(y*size+x)*4;
+    // A shallow, slightly irregular impression of the fluting below the liner.
+    const ripple=Math.sin(2*pi*23*x/size+.52*mottle(x,y));
+    const value=128+16*mottle(x,y)+38*pulpClumps(x,y)+58*fibre(x,y)
+      +85*(rand()+rand()-1)+11*ripple;
+    noise.data.fill(value,i,i+3);noise.data[i+3]=255;
   }
   grain.putImageData(noise,0,0);
-  for(let i=0;i<4900;i++){
-    const x=rand()*384,y=rand()*384;
-    grain.strokeStyle=rand()>.55?'#fdf6e061':'#32231a4d';
-    grain.lineWidth=.3+rand()*.88;grain.beginPath();grain.moveTo(x,y);
-    grain.lineTo(x+1+rand()*6,y+rand()*3-1.5);grain.stroke();
+  for(let i=0;i<11500;i++){
+    const x=rand()*size,y=rand()*size,len=2+rand()**3*13,angle=(rand()-.5)*2.9;
+    grain.strokeStyle=rand()>.50?'#fff6d996':'#271c118f';
+    grain.lineWidth=.45+rand()*1.12;grain.beginPath();grain.moveTo(x,y);
+    grain.lineTo(x+len*Math.cos(angle),y+len*Math.sin(angle));grain.stroke();
   }
   const stock=new T.CanvasTexture(grain.canvas);
   stock.wrapS=stock.wrapT=T.RepeatWrapping;stock.anisotropy=anisotropy;
+  const lidShade={value:1};
+
   function dot(g,x,y,r,col){
     g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,pi*2);g.fill();
   }
@@ -78,21 +97,24 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
       g.restore()
     }
   }
-  function orbit(g,w,h,ribbon=false){
-    for(let i=0;i<(ribbon?36:95);i++){
-      const x=rand()*w,y=rand()*h;
-      if(!ribbon&&x>.08*w&&x<.92*w&&y>.13*h&&y<.87*h)continue;
-      if(i%7===0)sparkle(g,x,y,3+rand()*7,i%2?ivory:gold);
-      else dot(g,x,y,.75+rand()*2,'#ece7ffab');
+  // Leave small areas of the navy stock unprinted around the wordmark.
+  // Locations are in the original artwork's design coordinates.
+  function reserve(g,w,h,artWidth,artHeight,spots){
+    g.save();g.scale(w/artWidth,h/artHeight);
+    for(const [x,y,r] of spots){
+      const fade=g.createRadialGradient(x,y,r,x,y,1.5*r);
+      fade.addColorStop(0,'#1d284f');fade.addColorStop(1,'#1d284f00');
+      g.fillStyle=fade;g.fillRect(x-1.5*r,y-1.5*r,3*r,3*r);
     }
-    if(ribbon){
-      const r=Math.min(h*.23,w*.035);
-      for(let j=-3;j<=3;j++){
-        const x=w/2+j*r*3.35;
-        dot(g,x,h/2,r,'#ffe699');
-        if(j)dot(g,x+Math.sign(j)*r*(2-Math.abs(j)*.52),h/2-r*.18,r*.97,paper);
-      }
-      for(const s of [-1,1])sparkle(g,w/2+s*r*12.8,h/2,r*.6,ivory);
+    g.restore();
+  }
+
+  function moonPhases(g,w,h){
+    const r=Math.min(h*.21,w*.027);
+    for(let j=-2;j<=2;j++){
+      const x=w/2+j*r*4.35;
+      dot(g,x,h/2,r,'#ffe699');
+      if(j)dot(g,x+Math.sign(j)*r*(1.92-Math.abs(j)*.70),h/2-r*.12,r*.99,paper);
     }
   }
   function print(name,width,height,base,artwork,edges=0){
@@ -101,8 +123,6 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
     const g=ctx(w,h);
     g.fillStyle=base;g.fillRect(0,0,w,h);
     if(artwork)artwork(g,w,h);
-    g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=space?.18:.26;
-    g.fillStyle=g.createPattern(grain.canvas,'repeat');g.fillRect(0,0,w,h);g.restore();
     for(let i=0;i<4;i++){
       const range=Math.min((i%2?w:h)*.34,unit*(edges===2?.42:edges?.19:.048));
       g.save();g.translate([0,w,w,0][i],[0,0,h,h][i]);g.rotate(i*pi/2);
@@ -111,17 +131,47 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
       grad.addColorStop(0,'rgba('+c+','+v+')');grad.addColorStop(.22,'rgba('+c+','+(v*.44)+')');grad.addColorStop(1,'rgba('+c+',0)');
       g.fillStyle=grad;g.fillRect(0,0,i%2?h:w,range);g.restore();
     }
-    const mat=new T.MeshStandardMaterial({map:tex(g),roughness:edges?.98:.86,bumpMap:stock,bumpScale:edges?.016:.010});
-    // Satin spot varnish on the light lettering and gold stars.
+    // The die presses a narrow highlight into each fold.
+    for(let i=0;i<4;i++){
+      const breadth=unit*.026;
+      g.save();g.translate([0,w,w,0][i],[0,0,h,h][i]);g.rotate(i*pi/2);
+      const lip=g.createLinearGradient(0,0,0,breadth);
+      lip.addColorStop(0,'#431b0f55');lip.addColorStop(.28,'#ffedc540');
+      lip.addColorStop(.58,'#ffeed309');lip.addColorStop(1,'#ffeed300');
+      g.fillStyle=lip;g.fillRect(0,0,i%2?h:w,breadth);g.restore();
+    }
+    const relief=stock.clone();
+    relief.repeat.set(width/1.68,height/1.68);
+    const mat=new T.MeshStandardMaterial({map:tex(g),roughness:edges?.98:.91,
+      bumpMap:relief,bumpScale:edges?.0036:.003});
+    const wall=name==='Front branding'||name==='Wraparound print'||name==='Rear panel';
+    const inside=edges===2;
+    // Varnish catches a broad reflection while the uncoated paper stays matte.
     mat.onBeforeCompile=s=>{
-      s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',[
-        '#include <roughnessmap_fragment>',
-        'float gloss=smoothstep(.40,.82,diffuseColor.r)*smoothstep(.19,.58,diffuseColor.g);',
-        'roughnessFactor=mix(roughnessFactor,.39,gloss);'
-      ].join('\n'));
+      s.uniforms.board={value:new T.Vector3(wall?1:0,inside?1:0,H)};
+      s.uniforms.lidShade=lidShade;
+      s.vertexShader='varying vec3 boardPos;\n'+s.vertexShader.replace('#include <project_vertex>',
+        '#include <project_vertex>\n boardPos=(modelMatrix*vec4(transformed,1.)).xyz;');
+      s.fragmentShader='varying vec3 boardPos; uniform vec3 board; uniform float lidShade;\n'+s.fragmentShader
+        .replace('#include <roughnessmap_fragment>',`
+          #include <roughnessmap_fragment>
+          float coat=smoothstep(.42,.82,diffuseColor.r)*smoothstep(.22,.65,diffuseColor.g);
+          float grain=texture2D(bumpMap,vBumpMapUv).r-.5;
+          diffuseColor.rgb*=1.+grain*mix(.84,.38,coat);
+          roughnessFactor=clamp(mix(roughnessFactor,.46,coat)+.24*grain,.32,1.);
+        `)
+        .replace('#include <opaque_fragment>',`
+          float height=max(0.,boardPos.y);
+          float seam=max(0.,board.z-height);
+          float occlusion=1.-board.x*(.24*exp(-height*7.)+.39*lidShade*exp(-seam*19.));
+          occlusion*=1.-board.y*(.22*exp(-height*3.)+.38*lidShade);
+          outgoingLight*=occlusion;
+          #include <opaque_fragment>
+        `);
     };
     mat.name=name;return mat;
   }
+
   const spread=img=>(g,w,h)=>g.drawImage(img,0,0,w,h);
   function exclamation(g,x,y,unit){
     g.save();g.translate(x,y);g.rotate(.08);
@@ -131,11 +181,17 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
   }
   const cover=print('Outer lid',W,D,paper,(g,w,h)=>{
     g.drawImage(images.cover,0,0,w,h);
-    if(space){orbit(g,w,h);exclamation(g,w*.837,h*.352,h*.141)}else grove(g,w,h,h*.167);
+    if(space){
+      reserve(g,w,h,768,512,[
+        [30,13,9],[176,30,11],[254,113,7],[480,27,12],[535,137,6],[734,174,12],
+        [23,292,10],[607,272,10],[219,389,15],[494,407,10],[579,422,11],
+        [726,402,8],[29,461,7],[705,449,14]
+      ]);
+      exclamation(g,w*.837,h*.352,h*.141)}else grove(g,w,h,h*.167);
   });
   const message=print('Inside greeting',W,D,liner,(g,w,h)=>{
     if(space){
-      g.drawImage(images.inside,0,0,images.inside.width,images.inside.height*.986,0,0,w,h);orbit(g,w,h);
+      g.drawImage(images.inside,0,0,images.inside.width,images.inside.height*.986,0,0,w,h);
     }else{
       g.fillStyle='#efc59e';g.fillRect(0,0,w,h);
       g.drawImage(images.inside,w*.07,-h*.06,w*.86,h*.86);
@@ -144,7 +200,10 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
     }
   },1);
   const front=print('Front branding',W,H,paper,(g,w,h)=>{
-    if(space){g.drawImage(images.front,0,6,images.front.width,images.front.height-9,0,0,w,h);orbit(g,w,h);exclamation(g,w*.735,h*.343,h*.31)}
+    if(space){
+      g.drawImage(images.front,0,6,images.front.width,images.front.height-9,0,0,w,h);
+      reserve(g,w,h,610,118,[[123,41,7],[55,98,8],[469,21,7],[521,16,6],[477,61,10],[528,97,5]]);
+      exclamation(g,w*.735,h*.343,h*.31)}
     else{g.drawImage(images.front,w*.061,h*.097,w*.878,h*.89);
       // Print the low-contrast first B using the same dark ink as the rest of the name.
       const x=Math.floor(w*.46),y=Math.floor(h*.36);
@@ -156,7 +215,7 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
       g.putImageData(glyph,x,y);grove(g,w,h,h*.365,true)}
   });
   const side=print('Wraparound print',D,H,paper,(g,w,h)=>{
-    if(space){g.drawImage(images.side,0,0,w,h);orbit(g,w,h,true)}
+    if(space)moonPhases(g,w,h);
     else{
       grove(g,w,h,h*.38,true);
       const mark=ctx(Math.round(w*.47),Math.round(h*.4));
@@ -166,12 +225,10 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
       for(let i=0;i<5;i++)sparkle(g,w*(.23+.134*i),h*(i%2?.84:.16),h*.042,ivory);
     }
   });
-  const reverse=print('Rear panel',W,H,paper,space?spread(images.side):(g,w,h)=>{
+  const reverse=print('Rear panel',W,H,paper,space?moonPhases:(g,w,h)=>{
     g.drawImage(images.rear,0,0,w,h);grove(g,w,h,h*.32,true);
   });
-  const underside=print('Base print',W,D,paper,space?(g,w,h)=>{
-    g.drawImage(images.side,0,0,w,h);orbit(g,w,h,true);
-  }:spread(images.bottom));
+  const underside=print('Base print',W,D,paper,space?moonPhases:spread(images.bottom));
   const floor=print('Tray lining',W,D,liner,space?spread(images.floor):(g,w,h)=>{
     g.drawImage(images.floor,0,0,w,h);g.fillStyle='#7e350e30';g.fillRect(0,0,w,h);
   },2);
@@ -181,7 +238,7 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
   },2);
   const plain=print('Fold stock',1,.65,paper);
   const tuckInk=print('Tuck decoration',W,.48,liner,(g,w,h)=>{
-    if(space)orbit(g,w,h,true);
+    if(space)moonPhases(g,w,h);
     else for(let i=-6;i<=6;i++){
       const x=w*.5+i*h*.51;
       if(i%2)petal(g,x-h*.06,h*.63,h*.33,.62,leaf);
@@ -190,12 +247,12 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
   },1);
   // Corrugated core between two paper liners and the printed wrap.
   const flute=ctx(512,48);
-  flute.fillStyle='#926744';flute.fillRect(0,0,512,48);
+  flute.fillStyle='#694325';flute.fillRect(0,0,512,48);
   for(let i=0;i<2;i++){
     flute.fillStyle=i?'#dcb689':'#efcfab';flute.fillRect(0,i?37:2,512,9);
     flute.fillStyle=paper;flute.fillRect(0,i?46:0,512,2);
   }
-  flute.strokeStyle='#edc498';flute.lineWidth=4;flute.beginPath();
+  flute.strokeStyle='#edc498';flute.lineWidth=5;flute.beginPath();
   for(let i=0;i<=512;i++)flute.lineTo(i,24+12*Math.sin(i*pi/32));
   flute.stroke();
   const flutes=tex(flute);flutes.wrapS=T.RepeatWrapping;
@@ -220,7 +277,7 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
     p.lineTo(-a+inset+r,b);p.quadraticCurveTo(-a+inset,b,-a+inset,b-r);
     p.lineTo(-a,-b+r);p.quadraticCurveTo(-a,-b,-a+r,-b);
     p.closePath();
-    const bevel=Math.min(.004,depth*.18);
+    const bevel=Math.min(.006,depth*.18);
     const geo=new T.ExtrudeGeometry(p,{depth:depth-2*bevel,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2,curveSegments:7});
     geo.translate(0,0,-depth/2+bevel);
     const {position:pos,uv}=geo.attributes;
@@ -255,9 +312,10 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
   const length=space?.47:.52;
   const tuck=group(lid,'Front fold',0,-B*.5,D-2.15*B);
   panel(tuck,'Locking flap',W-6*B,length,tuckInk,plain,[0,0,length/2],[pi/2,0,0],{radius:.102,inset:.06,flip:true});
+  const earInk=space?print('Dust flap liner',D-.26,.44,paper,null,1):lining;
   const wings=[-1,1].map(s=>{
     const wing=group(lid,'Dust flap',s*(W/2-2.9*B),-B*.61,(D-B)/2);
-    const wingFace=panel(wing,'Folding ear',D-.26,.44,lining,plain,[s*.22,0,0],[pi/2,0,0],{radius:.094,inset:.21,flip:true});
+    const wingFace=panel(wing,'Folding ear',D-.26,.44,earInk,plain,[s*.22,0,0],[pi/2,0,0],{radius:.094,inset:.21,flip:true});
     wingFace.rotateZ(-s*pi/2);
     return wing;
   });
@@ -267,24 +325,31 @@ scope.createBibipopMailer=function(renderer,scene,space,images){
   }
   renderer.toneMapping=T.NoToneMapping;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
-  const key=new T.DirectionalLight(0xfff6e8,1.68);
-  key.position.set(-3.4,7.8,4.4);key.castShadow=true;
+  // Warm key, broad cool bounce and a smaller lamp grazing the paper.
+  const key=new T.DirectionalLight(0xfff2e3,1.58);
+  key.position.set(-4.9,6.9,4.7);key.castShadow=true;
   key.shadow.mapSize.setScalar(compact?768:1536);
   Object.assign(key.shadow.camera,{left:-3.65,right:3.65,top:5.35,bottom:-2.85,near:.3,far:17});
-  key.shadow.normalBias=.007;key.shadow.bias=-.00028;key.shadow.radius=3;
-  const fill=new T.DirectionalLight(0xfff8ef,.83);fill.position.set(4.2,2.5,5.5);
-  const kicker=new T.DirectionalLight(0xe6eeff,1.18);kicker.position.set(2.8,4,-5);
-  scene.add(key,fill,kicker,new T.HemisphereLight(0xfffbf3,0xffdecd,1.18));
-  const shadowArt=ctx(384,320);
-  for(const [blur,opacity,x,y] of [[21,.23,9,-7],[6,.30,1,0],[2,.24,0,0]]){
-    shadowArt.filter='blur('+blur+'px)';shadowArt.fillStyle='rgba(61,32,29,'+opacity+')';
-    shadowArt.fillRect(64+x,160-D*32+y,256,D*64);
+  key.shadow.normalBias=.007;key.shadow.bias=-.00028;key.shadow.radius=compact?3:5;
+  const fill=new T.DirectionalLight(0xe6efff,.79);fill.position.set(4.2,2.5,5.5);
+  const kicker=new T.DirectionalLight(0xfff6e8,1.04);kicker.position.set(2.8,4,-5);
+  const softbox=new T.PointLight(0xfff7eb,20);
+  softbox.position.set(-2.48,4.65,2.65);
+  scene.add(key,fill,kicker,softbox,new T.HemisphereLight(0xfffaff,0xffcfbc,.81));
+  // Tight contact at the hem, with a much softer cast extending behind it.
+  const shadowArt=ctx(512,512);
+  for(const [blur,opacity,x,y,pad] of [[24,.26,37,-30,1],[15,.27,10,-7,4],[6,.36,2,0,2],[2,.32,0,0,1]]){
+    shadowArt.filter='blur('+blur+'px)';
+    shadowArt.fillStyle='rgba('+(space?'33,21,52,':'66,32,15,')+opacity+')';
+    shadowArt.fillRect(128+x-pad,256-D*32+y-pad,256+pad*2,D*64+pad*2);
   }
-  const shadow=add(scene,'Contact shadow',new T.PlaneGeometry(6,5),new T.MeshBasicMaterial({
+  const shadow=add(scene,'Contact shadow',new T.PlaneGeometry(8,8),new T.MeshBasicMaterial({
     map:tex(shadowArt),transparent:true,depthWrite:false,toneMapped:false
   }),0,-.009,0);
   shadow.rotation.x=-pi/2;shadow.castShadow=shadow.receiveShadow=false;
+
   function pose(amount){
+    lidShade.value=1-T.MathUtils.smoothstep(amount,0,.24);
     const q=T.MathUtils.smoothstep(amount,.18,.7);
     lid.rotation.x=-(space?1.90:1.94)*amount;
     tuck.rotation.x=T.MathUtils.lerp(pi/2,.37,q);

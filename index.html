@@ -2528,7 +2528,7 @@ function loadViewerScript(name) {
   }
   script.onload = () => finish();
   script.onerror = () => finish(new Error('3D download failed'));
-  script.src = 'assets/bibipop-3d-' + name + '.js' + (name === 'box' || name === 'mailer' ? '?v=grove1' : '');
+  script.src = 'assets/bibipop-3d-' + name + '.js' + (name === 'box' || name === 'mailer' ? '?v=stock2' : '');
   document.head.append(script);
  }).catch(error => { viewerScripts.delete(name); throw error; });
  viewerScripts.set(name, pending);
@@ -2859,7 +2859,7 @@ function renderCoralKit(pickSection) {
         };
         frame.onerror=reject;
       });
-      frame.src='assets/bibipop-coral-kit.html?embed=1&v=grove1';
+      frame.src='assets/bibipop-coral-kit.html?embed=1&v=stock2';
       media.append(frame);
     }
     frame.inert=true;
