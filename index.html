@@ -2528,7 +2528,7 @@ function loadViewerScript(name) {
   }
   script.onload = () => finish();
   script.onerror = () => finish(new Error('3D download failed'));
-  script.src = 'assets/bibipop-3d-' + name + '.js';
+  script.src = 'assets/bibipop-3d-' + name + '.js' + (name === 'box' || name === 'mailer' ? '?v=grove1' : '');
   document.head.append(script);
  }).catch(error => { viewerScripts.delete(name); throw error; });
  viewerScripts.set(name, pending);
@@ -2537,9 +2537,9 @@ function loadViewerScript(name) {
 async function loadViewer(kind) {
  const name = kind === 'pouch' ? 'box' : kind;
  const mountName = {box:'mountBibipopBox',bottle:'mountBibipopBottle',pouch:'mountBibipopSpaceRefill'}[kind];
- if (typeof window[mountName] === 'function') return window[mountName];
+ if (typeof window[mountName] === 'function' && (kind!=='box'||window.createBibipopMailer)) return window[mountName];
  await loadViewerScript('engine');
- await Promise.all([loadViewerScript('shared'),loadViewerScript(name)]);
+ await Promise.all([loadViewerScript('shared'),loadViewerScript(name),kind==='box' && loadViewerScript('mailer')]);
  if (typeof window[mountName] !== 'function') throw new Error('3D viewer unavailable');
  return window[mountName];
 }
@@ -2859,7 +2859,7 @@ function renderCoralKit(pickSection) {
         };
         frame.onerror=reject;
       });
-      frame.src='assets/bibipop-coral-kit.html?embed=1';
+      frame.src='assets/bibipop-coral-kit.html?embed=1&v=grove1';
       media.append(frame);
     }
     frame.inert=true;

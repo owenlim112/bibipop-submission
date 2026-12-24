@@ -134,6 +134,7 @@ function releaseScene(scene, renderer){
 
 </script>
 <script src="bibipop-3d-shared.js"></script>
+<script src="bibipop-3d-mailer.js?v=grove1"></script>
 <script>
   const bibipopCoral = '#EE6A55';
 const bibipopKitAssets = {
@@ -484,335 +485,22 @@ return {ready,dispose,resize:()=>globalWindow.dispatchEvent(new Event("resize"))
   updateLidControl();
   const moveReduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {PI} = Math;
-  const W=4,D=2.6,H=1,T=.031;
+  const W=4,D=2.6,H=1,T=.038;
   const renderer = kitRenderer();
   renderer.setPixelRatio(kitPixelRatio());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
   host.append(renderer.domElement);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32,1,.1,80);
-  scene.add(new THREE.HemisphereLight(0xfffaef,0xba9e82,1.66));
-  const key = new THREE.DirectionalLight(0xfff5e9,1.28);
-  key.position.set(-3.8,7,4.1);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024,1024);
-  Object.assign(key.shadow.camera,{left:-3.8,right:3.8,top:4,bottom:-3.8,near:.2,far:18});
-  key.shadow.bias = -.0004;
-  key.shadow.normalBias = .012;
-  key.shadow.radius = 3.4;
-  scene.add(key);
-  const bounce = new THREE.DirectionalLight(0xfff5e9,.90);
-  bounce.position.copy(key.position);
-  scene.add(bounce);
-  const fill = new THREE.DirectionalLight(0xfff7ef,.76);
-  fill.position.set(4,4,-5);
-  scene.add(fill);
-
-  const source = [
-  "web/box-0.webp",
-  "web/box-1.webp",
-  "web/box-2.webp",
-  "web/box-3.webp",
-  "web/box-3.webp",
-  "web/box-5.webp",
-  "web/box-6.webp",
-  "web/box-7.webp",
-  "web/box-8.webp",
-  "web/box-3.webp",
-  "web/box-3.webp",
-  "web/box-11.webp",
-  "web/box-12.webp",
-  "web/box-13.webp",
-  "web/box-14.webp",
-  "web/box-14.webp",
-  "web/box-16.webp",
-  "web/box-16.webp"
-];
-  const loader = new THREE.TextureLoader();
-  const material = (options) => new THREE.MeshStandardMaterial({roughness:.92,metalness:0,...options});
-  const anisotropy = Math.min(8,renderer.capabilities.getMaxAnisotropy());
-  const canvas = (width,height)=>{
-    const result=document.createElement('canvas');
-    result.width=width;result.height=height;
-    return result;
-  };
-  let seed=53281;
-  const random=()=>{
-    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-    return seed/4294967296;
-  };
-  const fiberTile=canvas(256,256);
-  const fiber=fiberTile.getContext('2d');
-  fiber.fillStyle='#808080';
-  fiber.fillRect(0,0,256,256);
-  fiber.lineCap='round';
-  for(let i=0;i<3800;i++){
-    const x=random()*256,y=random()*256,length=1+random()*5;
-    fiber.strokeStyle=random()>.56?'rgba(235,235,235,.32)':'rgba(20,20,20,.30)';
-    fiber.lineWidth=.55+random()*.70;
-    fiber.beginPath();fiber.moveTo(x,y);fiber.lineTo(x+length,y+(random()-.5)*1.4);fiber.stroke();
-  }
-  const fiberMap=new THREE.CanvasTexture(fiberTile);
-  fiberMap.wrapS=fiberMap.wrapT=THREE.RepeatWrapping;
-  fiberMap.anisotropy=anisotropy;
-
-  function darkenEdge(ctx,side,depth,alpha) {
-    const {width:w,height:h}=ctx.canvas;
-    const vertical=side==='top'||side==='bottom';
-    const origin=(side==='bottom'?h:side==='right'?w:0);
-    const direction=origin?-1:1;
-    const range=direction*depth*(vertical?h:w);
-    const gradient=vertical?ctx.createLinearGradient(0,origin,0,origin+range):ctx.createLinearGradient(origin,0,origin+range,0);
-    gradient.addColorStop(0,`rgba(62,29,14,${alpha})`);
-    gradient.addColorStop(.30,`rgba(79,43,23,${alpha*.50})`);
-    gradient.addColorStop(1,'rgba(79,43,23,0)');
-    ctx.fillStyle=gradient;
-    if(vertical)ctx.fillRect(0,Math.min(origin,origin+range),w,Math.abs(range));
-    else ctx.fillRect(Math.min(origin,origin+range),0,Math.abs(range),h);
-  }
-
-  const foldShading = {
-    6:[['bottom',.095,.18],['top',.05,.11],['left',.035,.11],['right',.035,.11]],
-    7:[['bottom',.24,.20],['left',.045,.24],['right',.045,.24]],
-    8:[['bottom',.28,.24],['left',.055,.25],['right',.055,.25]],
-    9:[['bottom',.25,.17],['left',.055,.26],['right',.055,.22]],
-    10:[['bottom',.25,.17],['left',.055,.26],['right',.055,.22]],
-    11:[['top',.12,.31],['bottom',.12,.27],['left',.10,.30],['right',.10,.30]],
-    13:[['bottom',.19,.21]],16:[['bottom',.20,.19]],17:[['bottom',.20,.19]],
-  };
-  const kraftFaces = new Set([6,7,8,11,13,16,17]);
-  const exteriorFaces = new Set([0,1,2,3,4,5,12,14,15]);
-  const grainSize=384;
-  const kraftGrain=canvas(grainSize,grainSize).getContext('2d');
-  const pulpCells=13;
-  const paddedCells=pulpCells+2;
-  const pulpGrid=canvas(paddedCells,paddedCells).getContext('2d');
-  const pulpVariation=pulpGrid.createImageData(paddedCells,paddedCells);
-  const shades=Array.from({length:pulpCells*pulpCells},()=>94+Math.floor(random()*69));
-  // Wrap the coarse variation so adjacent tiles blend at the edges.
-  for(let y=0;y<paddedCells;y++) {
-    for(let x=0;x<paddedCells;x++) {
-      const i=(y*paddedCells+x)*4;
-      const shade=shades[(y%pulpCells)*pulpCells+x%pulpCells];
-      pulpVariation.data.fill(shade,i,i+3);
-      pulpVariation.data[i+3]=255;
-    }
-  }
-  pulpGrid.putImageData(pulpVariation,0,0);
-  kraftGrain.imageSmoothingQuality='high';
-  const pulpCellSize=grainSize/pulpCells;
-  kraftGrain.drawImage(pulpGrid.canvas,-pulpCellSize,-pulpCellSize,paddedCells*pulpCellSize,paddedCells*pulpCellSize);
-  kraftGrain.lineCap='round';
-  for(let i=0;i<1500;i++) {
-    const x=random()*grainSize,y=random()*grainSize;
-    const length=2+random()*6,angle=random()*Math.PI;
-    kraftGrain.strokeStyle=random()>.76?'rgba(247,247,247,.44)':'rgba(41,41,41,.47)';
-    kraftGrain.lineWidth=.55+random()*.95;
-    kraftGrain.beginPath();
-    kraftGrain.moveTo(x,y);
-    kraftGrain.lineTo(x+Math.cos(angle)*length,y+Math.sin(angle)*length);
-    kraftGrain.stroke();
-  }
-  const grainValues=kraftGrain.getImageData(0,0,grainSize,grainSize).data;
-
-  function deepenKraft(ctx,faceIndex) {
-    const {width,height}=ctx.canvas;
-    const pixels=ctx.getImageData(0,0,width,height);
-    const rgba=pixels.data;
-    for(let y=0;y<height;y++) {
-      const grainRow=((y+faceIndex*73)%grainSize)*grainSize;
-      for(let x=0;x<width;x++) {
-        const i=(y*width+x)*4;
-        // Keep the kraft tint and grain off the printed artwork.
-        const distance=(rgba[i]-239)**2+(rgba[i+1]-197)**2+(rgba[i+2]-158)**2;
-        if(distance>=900)continue;
-        const weight=1-THREE.MathUtils.smoothstep(Math.sqrt(distance),9,30);
-        const sample=grainValues[(grainRow+(x+faceIndex*47)%grainSize)*4];
-        const speckle=(sample-128)*.08;
-        rgba[i]+=(speckle-41)*weight;
-        rgba[i+1]+=(speckle-48)*weight;
-        rgba[i+2]+=(speckle-52)*weight;
-      }
-    }
-    ctx.putImageData(pixels,0,0);
-  }
-  const art = await Promise.all(source.map(async (uri,index)=>{
-    const original=await loader.loadAsync(uri);
-    const {width,height}=original.image;
-    const stock=canvas(width,height);
-    const paper=stock.getContext('2d');
-    paper.drawImage(original.image,0,0);
-    original.dispose();
-    const isKraft=kraftFaces.has(index);
-    const isExterior=exteriorFaces.has(index);
-    if(isKraft)deepenKraft(paper,index);
-    else matchCoralStock(paper,[238,107,87]);
-    paper.save();
-    paper.globalCompositeOperation='soft-light';
-    if(isExterior) {
-      const grainPattern=paper.createPattern(kraftGrain.canvas,'repeat');
-      grainPattern.setTransform(new DOMMatrix().translate(index*47,index*73));
-      paper.globalAlpha=.20;
-      paper.fillStyle=grainPattern;
-      paper.fillRect(0,0,width,height);
-    }
-    paper.globalAlpha=isExterior?.31:.16;
-    paper.fillStyle=paper.createPattern(fiberTile,'repeat');
-    paper.fillRect(0,0,width,height);
-    paper.restore();
-    for(const [side,depth,alpha] of foldShading[index]||[]) darkenEdge(paper,side,depth,alpha);
-    const map=new THREE.CanvasTexture(stock);
-    map.colorSpace=THREE.SRGBColorSpace;
-    map.anisotropy=anisotropy;
-    const bumpMap=fiberMap.clone();
-    bumpMap.repeat.set(width/440,height/440);
-    bumpMap.needsUpdate=true;
-    return material({map,bumpMap,bumpScale:isExterior?.026:.017,roughness:isKraft?.96:.89});
-  }));
-
-  function cardEdge(skin,turned=false) {
-    const edgeArt=canvas(384,48);
-    const edgeInk=edgeArt.getContext('2d');
-    const layer=edgeInk.createLinearGradient(0,0,0,48);
-    for(const [step,tint] of [[0,skin],[.10,skin],[.12,'#e3c19a'],[.30,'#d4ad80'],[.34,'#b18760'],[.45,'#be966d'],[.57,'#ac805a'],[.71,'#c7a079'],[.86,'#e8c7a3'],[1,'#f0d4b3']])layer.addColorStop(step,tint);
-    edgeInk.fillStyle=layer;edgeInk.fillRect(0,0,384,48);
-    for(let i=2;i<384;i+=5+random()*5){
-      const depth=3+random()*9;
-      edgeInk.strokeStyle='rgba(107,70,43,.27)';edgeInk.lineWidth=.6+random();
-      edgeInk.beginPath();edgeInk.moveTo(i,18);edgeInk.lineTo(i+1.8,18+depth);edgeInk.stroke();
-    }
-    const map=new THREE.CanvasTexture(edgeArt);
-    map.colorSpace=THREE.SRGBColorSpace;
-    map.anisotropy=anisotropy;
-    if(turned){map.center.set(.5,.5);map.rotation=Math.PI/2;}
-    return material({map});
-  }
-  const cut = cardEdge('#e0aa86');
-  const coralEdge = cardEdge(bibipopCoral);
-  const sideEdge = cardEdge(bibipopCoral,true);
-  const kraftEdge = cardEdge('#c99770');
-  const box = new THREE.Group();
-  scene.add(box);
-
-  function roundedBoard(size) {
-    const bevel=Math.min(.010,Math.min(...size)*.28);
-    const geometry=new THREE.BoxGeometry(...size,4,4,4);
-    const {position,normal,uv}=geometry.attributes;
-    const half=size.map(value=>value/2);
-    const axis=new THREE.Vector3(),outer=new THREE.Vector3(),inside=new THREE.Vector3();
-    for(let i=0;i<position.count;i++){
-      outer.fromBufferAttribute(position,i);
-      ['x','y','z'].forEach((key,j)=>{
-        const ratio=outer[key]/half[j];
-        if(Math.abs(Math.abs(ratio)-.5)<.001)outer[key]=Math.sign(ratio)*(half[j]-bevel);
-        inside[key]=Math.max(-half[j]+bevel,Math.min(half[j]-bevel,outer[key]));
-      });
-      axis.copy(outer).sub(inside).normalize();
-      inside.addScaledVector(axis,bevel);
-      position.setXYZ(i,inside.x,inside.y,inside.z);
-      normal.setXYZ(i,axis.x,axis.y,axis.z);
-      const face=Math.floor(i/25);
-      const u=uv.getX(i),v=uv.getY(i);
-      const insetU=bevel/size[face<2?2:0],insetV=bevel/size[face===2||face===3?2:1];
-      const remap=(value,inset)=>value===.25?inset:value===.75?1-inset:value;
-      uv.setXY(i,remap(u,insetU),remap(v,insetV));
-    }
-    return geometry;
-  }
-  function board(name,parent,size,center,faces) {
-    const piece = new THREE.Mesh(roundedBoard(size),faces);
-    piece.name = name;
-    piece.position.set(...center);
-    parent.add(piece);
-    piece.castShadow=true;piece.receiveShadow=true;
-    return piece;
-  }
-  // BoxGeometry face order is right, left, top, underside, front, back.
-  board('Base',box,[W,T,D],[0,T/2,0],[cut,cut,art[11],art[5],cut,cut]);
-  board('Front wall',box,[W,H,T],[0,H/2,D/2-T/2],[cut,cut,coralEdge,kraftEdge,art[1],art[7]]);
-  board('Hinge wall',box,[W,H,T],[0,H/2,-D/2+T/2],[cut,cut,kraftEdge,kraftEdge,art[8],art[2]]);
-  board('Left wall',box,[T,H,D-2*T],[-W/2+T/2,H/2,0],[art[9],art[3],sideEdge,cut,cut,cut]);
-  board('Right wall',box,[T,H,D-2*T],[W/2-T/2,H/2,0],[art[4],art[10],sideEdge,cut,cut,cut]);
-
-  const lid = new THREE.Group();
-  lid.name = 'Lid hinge';
-  lid.position.set(0,H+T/2,-D/2+T/2);
-  box.add(lid);
-  board('Printed lid',lid,[W,T,D-T/2],[0,0,(D-T/2)/2-T/2],
-    [cut,cut,art[0],art[6],cut,cut]);
-
-  const tuck = new THREE.Group();
-  tuck.name = 'Front tuck hinge';
-  tuck.position.set(0,-T*.7,D-T*1.98);
-  lid.add(tuck);
-  board('Front tuck flap',tuck,[W-4*T,T,.58],[0,0,.29],
-    [cut,cut,art[12],art[13],cut,cut]);
-  const scoreColor=material({color:0xb98760});
-  for(const crease of [
-    board('Pressed hinge score',lid,[W-2*T,.003,.014],[0,-T/2-.003,.029],scoreColor),
-    board('Pressed tuck score',tuck,[W-5*T,.003,.013],[0,-T/2-.003,.035],scoreColor),
-  ]) {
-    crease.castShadow=false;
-    crease.receiveShadow=false;
-  }
-
-  function lidWing(side) {
-    const flap = new THREE.Group();
-    flap.name = side<0 ? 'Left lid flap' : 'Right lid flap';
-    flap.position.set(side*(W/2-2*T),-T*.8,.105);
-    lid.add(flap);
-    const edge = .455, span = D-.235, taper = .19;
-    const foldStart = new THREE.Vector2(0,0),foldEnd = new THREE.Vector2(0,span);
-    const tip = new THREE.Vector2(side*edge,taper),heel = new THREE.Vector2(side*edge,span-taper);
-    const profile = new THREE.Path();
-    profile.moveTo(foldStart.x,foldStart.y);
-    for(const [corner,from,to] of [[tip,foldStart,heel],[heel,tip,foldEnd]]) {
-      const before=corner.clone().lerp(from,.065),after=corner.clone().lerp(to,.065);
-      profile.lineTo(before.x,before.y);
-      profile.quadraticCurveTo(corner.x,corner.y,after.x,after.y);
-    }
-    profile.lineTo(foldEnd.x,foldEnd.y);
-    const corners=profile.getPoints(4).map(point=>[point.x,point.y]);
-    const face = (height,up,paint) => {
-      const positions = corners.flatMap(([x,z])=>[x,height,z]);
-      const uv = new Float32Array(corners.flatMap(([x,z])=>[z/span,Math.abs(x)/edge]));
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-      g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
-      const triangles=[];
-      for(let i=1;i<corners.length-1;i++)triangles.push(...((side<0)===up?[0,i,i+1]:[0,i+1,i]));
-      g.setIndex(triangles);
-      g.computeVertexNormals();
-      const panel=new THREE.Mesh(g,paint);
-      panel.castShadow=true;panel.receiveShadow=true;
-      flap.add(panel);
-    };
-    face(T/2,true,art[side<0?14:15]);
-    face(-T/2,false,art[side<0?16:17]);
-    const rimPositions=[],rimUV=[],rimTriangles=[];
-    for(let i=0;i<corners.length;i++) {
-      const [ax,az]=corners[i], [bx,bz]=corners[(i+1)%corners.length];
-      const start=4*i;
-      rimPositions.push(ax,T/2,az,bx,T/2,bz,ax,-T/2,az,bx,-T/2,bz);
-      rimUV.push(0,1,1,1,0,0,1,0);
-      const a=start,b=start+1,c=start+2,d=start+3;
-      rimTriangles.push(...(side<0?[a,c,b,b,c,d]:[a,b,c,b,d,c]));
-    }
-    const edgeGeometry=new THREE.BufferGeometry();
-    edgeGeometry.setAttribute('position',new THREE.Float32BufferAttribute(rimPositions,3));
-    edgeGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(rimUV,2));
-    edgeGeometry.setIndex(rimTriangles);
-    edgeGeometry.computeVertexNormals();
-    const rim=new THREE.Mesh(edgeGeometry,cut);
-    rim.name='Layered cardboard cut edge';
-    flap.add(rim);
-    return flap;
-  }
-  const wings = [-1,1].map(lidWing);
+  const camera = new THREE.PerspectiveCamera(30,1,.1,80);
+  const anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const loader=new THREE.ImageLoader();
+  const sources={cover:'web/box-0.webp',front:'web/box-1.webp',rear:'web/box-2.webp',
+    bottom:'web/box-5.webp',inside:'web/box-6.webp',inner:'web/box-7.webp',
+    floor:'web/box-11.webp',logo:'web/ink-logo.webp'};
+  const images=Object.fromEntries(await Promise.all(Object.entries(sources).map(
+    async ([key,url])=>[key,await loader.loadAsync(url)])));
+  const mailer=window.createBibipopMailer(renderer,scene,false,images);
+  const {root:box,lid}=mailer;
 
   // A lightly crumpled tissue liner covers the tray floor. Folded strips fill
   // the open space around the products, particularly near the corners.
@@ -823,7 +511,7 @@ return {ready,dispose,resize:()=>globalWindow.dispatchEvent(new Event("resize"))
   contents.add(packing);
   box.add(contents);
   const paperWidth = W - 2*T - .030, paperDepth = D - 2*T - .030;
-  const packingMaterial = material({ roughness:.96, vertexColors:true, side:THREE.DoubleSide });
+  const packingMaterial = new THREE.MeshStandardMaterial({ roughness:.96, vertexColors:true, side:THREE.DoubleSide });
   const creases = [
     [-1.51,-.68,.52,.65,.083,.087], [-.72,-.96,-.28,.78,.095,.046],
     [.89,-.76,.68,.61,.080,.057], [1.51,-.27,-.74,.76,.092,.082],
@@ -956,7 +644,7 @@ return {ready,dispose,resize:()=>globalWindow.dispatchEvent(new Event("resize"))
     });
     const openPose = pose(standing), closedPose = pose(packed);
     // Fit the flat pose inside the cardboard, including the bottle's charms.
-    const clearance = .024;
+    const clearance = .083;
     const limitX = W/2 - T - clearance, limitZ = D/2 - T - clearance;
     const packedFloor = T+.033;
     const innerHeight = H - clearance - packedFloor;
@@ -995,46 +683,27 @@ return {ready,dispose,resize:()=>globalWindow.dispatchEvent(new Event("resize"))
     kitItem(pouch,.73,[-.98,.052,-.15,-.17,-.10,.162],[1.84,.06,-.21,-PI/2,PI/2,0]),
     kitItem(stickers,.81,[.56,.058,-.90,-.105,-.08,-.076],[1.70,.48,-.34,-PI/2,PI/2,0]),
     kitItem(book,.76,[.98,.049,-.025,-.17,-.13,-.21],[1.66,.51,-.22,-PI/2,PI/2,0]),
-    kitItem(bottle,.53,[-.09,.044,.30,-.035,-.26,.027],[-1.20,T,1.01,-PI/2,0,0]),
+    kitItem(bottle,.53,[-.09,.044,.33,-.035,-.15,.027],[-1.20,T,1.01,-PI/2,0,0]),
   ];
-
-  const shadowCanvas=document.createElement('canvas');
-  shadowCanvas.width=shadowCanvas.height=128;
-  const ctx=shadowCanvas.getContext('2d');
-  const shade=ctx.createRadialGradient(64,64,18,64,64,61);
-  shade.addColorStop(0,'rgba(95,51,25,.24)');
-  shade.addColorStop(.52,'rgba(95,51,25,.16)');
-  shade.addColorStop(1,'rgba(95,51,25,0)');
-  ctx.fillStyle=shade;ctx.fillRect(0,0,128,128);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(W*1.55,D*1.72),new THREE.MeshBasicMaterial({
-    map:new THREE.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false,
-  }));
-  shadow.rotation.x=-PI/2;
-  shadow.position.y=-.017;
-  scene.add(shadow);
 
   const direction = new THREE.Vector3();
   const smooth = (a,b,t) => THREE.MathUtils.smoothstep(t,a,b);
-  const frontView = [-.42,.53];
+  const frontView = [-.52,.60];
   let [yaw,pitch]=frontView;
+  let presentation=true;
   let zoom=1, progress=Number(open), motion, drag;
   function setPose(amount) {
     // Leave room for the kit to lie down before the lid swings over the tray.
     const lidOpen = smooth(0,.73,amount);
     const display = smooth(.49,1,amount);
-    lid.rotation.x=-1.9*lidOpen;
-    const fold = smooth(.23,.68,lidOpen);
-    tuck.rotation.x=THREE.MathUtils.lerp(PI/2,.30,fold);
-    wings.forEach((flap,i)=>{flap.rotation.z=(i===0?1:-1)*THREE.MathUtils.lerp(PI/2,.55,fold);});
+    mailer.pose(lidOpen);
     arrangeKit.forEach(place=>place(display));
   }
   function draw() {
-    direction.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
-    const compact=host.clientWidth<600;
-    const fill=siteEmbed?THREE.MathUtils.lerp(compact?.51:.74,compact?.82:.78,progress):.87;
-    const {target,distance}=window.fitBibipopModel(camera,box,direction,fill);
-    camera.position.copy(target).addScaledVector(direction,distance*zoom);
-    camera.lookAt(target);
+    const sweep=presentation?progress:0;
+    const a=yaw+.14*sweep,b=pitch-.115*sweep;
+    direction.set(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b));
+    mailer.frame(camera,direction,zoom);
     renderer.render(scene,camera);
   }
   function resize() {
@@ -1045,6 +714,7 @@ return {ready,dispose,resize:()=>globalWindow.dispatchEvent(new Event("resize"))
     draw();
   }
   function rotate(view) {
+    presentation=view===frontView;
     [yaw,pitch]=view;
     zoom=1;
     draw();
