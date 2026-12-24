@@ -375,7 +375,7 @@ texturesReady = new Promise((resolve,reject) => {
  manager.onError = () => reject(new Error('3D texture failed to load'));
 });
 texturesReady.catch(() => {});
-  const tex=data.images.map((url,i)=>{const t=new THREE.TextureLoader(manager).load(url==='COMPOSED_WRAP'?globalWindow.bibipopPreviewWrap:url,packedOnly?undefined:render);if(i<3)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;if(i===3)t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer?.capabilities.getMaxAnisotropy() ?? 4);return t;});
+  const tex=data.images.map((url,i)=>{const t=new THREE.TextureLoader(manager).load(url==='COMPOSED_WRAP'?'web/bottle-orchard.webp':url,packedOnly?undefined:render);if(i<3)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;if(i===3)t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer?.capabilities.getMaxAnisotropy() ?? 4);return t;});
  const materials=data.materials.map(m=>{
   const options={color:m.color,roughness:m.roughness,metalness:m.metalness,map:m.map===undefined?null:tex[m.map]??null};
   if(m.normalMap!==undefined)return new THREE.MeshPhysicalMaterial({...options,normalMap:tex[m.normalMap],normalScale:new THREE.Vector2(m.normalScale,m.normalScale),clearcoat:0,sheen:.12,sheenColor:new THREE.Color(0x9aa9d2),sheenRoughness:1});
@@ -2159,7 +2159,7 @@ window.mountBibipopBooklet = async function (container) {
 };
 </script>
 <script>(function () {
-  const atlas='web/bottle-atlas.webp';
+
   const viewer = document.getElementById('bottle-viewer');
   const status = document.getElementById('load-status');
   const bottleStudio = document.getElementById('bottle-studio');
@@ -2253,153 +2253,6 @@ window.mountBibipopBooklet = async function (container) {
   for(const button of choices)button.addEventListener('click',()=>launch(button.dataset.preview));
 
 
-  function addWrapPattern(ctx, width) {
-    const ink = {
-      cream: '#ffe8be', lilac: '#c9a7ee', mint: '#a4d4b8', gold: '#ffd34f',
-      green: '#267454', peach: '#ffa384', coral: '#f27661',
-    };
-
-    const ellipse = (x,y,rx,ry,angle=0) => {
-      ctx.beginPath();
-      ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);
-      ctx.fill();
-    };
-    const shapes = {
-      sparkle() {
-        ctx.beginPath();
-        ctx.moveTo(0,-1);
-        ctx.bezierCurveTo(.16,-1,.19,-.33,.38,-.25);
-        ctx.bezierCurveTo(.62,-.14,.86,-.13,.86,0);
-        ctx.bezierCurveTo(.86,.13,.62,.14,.38,.25);
-        ctx.bezierCurveTo(.19,.33,.16,1,0,1);
-        ctx.bezierCurveTo(-.16,1,-.19,.33,-.38,.25);
-        ctx.bezierCurveTo(-.62,.14,-.86,.13,-.86,0);
-        ctx.bezierCurveTo(-.86,-.13,-.62,-.14,-.38,-.25);
-        ctx.bezierCurveTo(-.19,-.33,-.16,-1,0,-1);
-        ctx.fill();
-      },
-      dot() { ellipse(0,0,.65,.65); },
-      rays() {
-        ctx.lineWidth=.23;
-        ctx.lineCap='round';
-        for (const angle of [-.58,0,.58]) {
-          ctx.save();ctx.rotate(angle);
-          ctx.beginPath();ctx.moveTo(0,-.26);ctx.lineTo(0,-.85);ctx.stroke();
-          ctx.restore();
-        }
-      },
-      steps() {
-        ellipse(-.42,.13,.24,.41,-.45);
-        ellipse(.42,-.12,.24,.41,.34);
-      },
-      gummy() {
-        ctx.beginPath();
-        ctx.moveTo(-.90,.31);
-        ctx.bezierCurveTo(-.90,-.19,-.56,-.69,-.16,-.75);
-        ctx.bezierCurveTo(.30,-.83,.70,-.49,.90,.10);
-        ctx.bezierCurveTo(1.03,.57,.51,.77,-.04,.76);
-        ctx.bezierCurveTo(-.54,.74,-.90,.58,-.90,.31);
-        ctx.fill();
-        ctx.globalAlpha *= .78;
-        ctx.fillStyle=ink.cream;
-        ellipse(-.42,-.29,.27,.087,-.69);
-        ellipse(-.63,-.03,.067,.067);
-      },
-    };
-
-    // Coordinates are on the unwrapped bottle. The artwork stays in open space
-    // around the front illustration and the rear logo and message.
-    const motifs = [
-      // Left flank.
-      ['sparkle',529,192,33,'lilac',.15], ['dot',595,155,8,'cream'],
-      ['rays',374,244,31,'gold',-.38], ['dot',427,295,10,'mint'],
-      ['gummy',541,369,33,'peach',-.28], ['dot',607,329,9,'gold'],
-      ['sparkle',461,424,19,'cream',-.12], ['sparkle',676,390,22,'mint',.23],
-      ['dot',357,475,10,'cream'], ['steps',630,470,21,'green',-.44,.65],
-      ['sparkle',371,550,25,'lilac',-.13], ['dot',448,536,8,'gold'],
-      ['sparkle',544,592,37,'mint',.12], ['dot',596,547,9,'cream'],
-      ['rays',657,618,24,'gold',.50], ['dot',468,639,9,'lilac'],
-      ['gummy',432,715,24,'coral',-.35], ['dot',554,724,11,'cream'],
-      ['sparkle',608,757,21,'lilac',.26], ['dot',490,786,7,'mint'],
-      // Right flank.
-      ['sparkle',1518,178,32,'mint',-.17], ['dot',1467,221,9,'cream'],
-      ['rays',1643,254,29,'gold',.29], ['dot',1603,296,9,'lilac'],
-      ['steps',1472,350,21,'green',.69,.65], ['sparkle',1564,376,23,'cream',.14],
-      ['sparkle',1668,414,28,'lilac',.07], ['dot',1605,455,9,'gold'],
-      ['gummy',1460,507,32,'peach',.27], ['dot',1403,450,8,'mint'],
-      ['dot',1435,582,8,'cream'], ['sparkle',1549,581,36,'lilac',-.15],
-      ['sparkle',1695,558,20,'mint',.12], ['dot',1637,594,10,'cream'],
-      ['rays',1625,672,23,'gold',-.40], ['sparkle',1462,700,20,'cream',.17],
-      ['gummy',1550,758,23,'coral',.27], ['dot',1672,732,8,'mint'],
-      ['dot',1517,815,7,'lilac'],
-      // Around the back print, with a clear space for the words.
-      ['sparkle',42,224,26,'cream',.09], ['dot',2004,171,9,'mint'],
-      ['sparkle',151,292,19,'mint',-.16], ['rays',1893,284,22,'gold',-.49],
-      ['dot',190,370,8,'cream'], ['sparkle',1843,383,23,'lilac',.09],
-      ['sparkle',228,513,22,'cream',.15], ['dot',1814,504,8,'gold'],
-      ['dot',145,671,8,'mint'], ['gummy',1901,651,22,'peach',-.34],
-      ['sparkle',1982,725,24,'lilac',-.15], ['steps',99,763,17,'green',.34,.65],
-      ['sparkle',225,742,20,'gold',.18], ['sparkle',4,795,17,'cream',-.08],
-      // A few lighter marks above and below the front illustration.
-      ['dot',927,124,7,'mint'], ['sparkle',1168,109,15,'cream',.10,.84],
-      ['dot',842,810,8,'gold'], ['sparkle',953,843,16,'lilac',.13,.90],
-      ['dot',1098,818,8,'cream'], ['sparkle',1217,805,14,'mint',-.13,.85],
-    ];
-
-    for (const [shape,x,y,size,color,angle=0,alpha=.92] of motifs) {
-      const touchesSeam = x < size || x > width-size;
-      const centers = touchesSeam ? [x,x < size ? x+width : x-width] : [x];
-      for (const center of centers) {
-        ctx.save();
-        ctx.translate(center,y);
-        ctx.rotate(angle);
-        ctx.scale(size,size);
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = ctx.fillStyle = ink[color];
-        shapes[shape]();
-        ctx.restore();
-      }
-    }
-  }
-
-  async function makeWrap() {
-    const art = new Image();
-    art.src = atlas;
-    await art.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = 2048;
-    canvas.height = 960;
-    const ctx = canvas.getContext('2d');
-    const tintedAtlas = document.createElement('canvas');
-    tintedAtlas.width = art.width;
-    tintedAtlas.height = art.height;
-    const atlasInk = tintedAtlas.getContext('2d');
-    atlasInk.drawImage(art,0,0);
-    matchCoralStock(atlasInk,[232,90,69]);
-    ctx.fillStyle = bibipopCoral;
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-
-    function printPanel(sourceX, sourceWidth, targetWidth, centers) {
-      const panel = document.createElement('canvas');
-      panel.width = sourceWidth;
-      panel.height = art.height;
-      const ink = panel.getContext('2d');
-      ink.drawImage(tintedAtlas,sourceX,0,sourceWidth,art.height,0,0,sourceWidth,art.height);
-      ink.globalCompositeOperation = 'destination-in';
-      const mask = ink.createLinearGradient(0,0,sourceWidth,0);
-      for (const [offset,alpha] of [[0,0],[.06,1],[.94,1],[1,0]]) mask.addColorStop(offset,`rgba(0,0,0,${alpha})`);
-      ink.fillStyle = mask;
-      ink.fillRect(0,0,sourceWidth,art.height);
-      for (const center of centers) ctx.drawImage(panel,center-targetWidth/2,0,targetWidth,canvas.height);
-    }
-
-    // The original front faces +Z at u=.5. The back crosses u=0/1.
-    printPanel(611,554,576,[canvas.width/2]);
-    printPanel(85,372,385,[0,canvas.width]);
-    addWrapPattern(ctx,canvas.width);
-    return canvas.toDataURL('image/png');
-  }
-
   window.attachPreviewCharms = function (bottle) {
     const charms = makeBibipopCharms();
     const resin = new THREE.MeshStandardMaterial({color:bibipopCoral,roughness:.59});
@@ -2452,7 +2305,7 @@ window.mountBibipopBooklet = async function (container) {
     }
   };
 
-  let meshReady,wrapReady;
+  let meshReady;
   function loadMesh(){
     if(!meshReady)meshReady=new Promise((resolve,reject)=>{
       const tag=document.createElement('script');
@@ -2476,10 +2329,10 @@ window.mountBibipopBooklet = async function (container) {
   }
 
   async function prepareBottle(packedOnly){
-    const [wrap]=await Promise.all([wrapReady ||= makeWrap(),loadMesh()]);
-    window.bibipopPreviewWrap=wrap;
+    await loadMesh();
+
     const model=window.mountBibipopBottle(packedOnly?document.createElement('div'):viewer,packedOnly);
-    delete window.bibipopPreviewWrap;
+
     if(!model.ready)throw new Error('3D unavailable');
     await model.texturesReady;
     if(!packedOnly)status.hidden=true;
